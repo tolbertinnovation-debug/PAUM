@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAUM African Marketplace — AfriBiz Connect</title>
+  <meta name="description" content="Shop African-made products from PAUM-approved partner businesses across Africa and the diaspora.">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="marketplace" data-base="../">
+  <div class="mk-back">
+    <div class="container">
+      <a href="../index.html">← Back to the PAUM main website</a>
+      <a href="../join.html">Join PAUM</a>
+    </div>
+  </div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="mk-hero">
+      <div class="container mk-hero__grid">
+        <div class="mk-hero__panel">
+          <span class="kicker">PAUM AfriBiz Connect</span>
+          <h1>The African Marketplace</h1>
+          <p class="lead">Connecting African entrepreneurs, businesses, and diaspora communities — encouraging commerce, collaboration, and African economic empowerment.</p>
+          <div class="btn-row">
+            <a class="btn btn--green" href="#shop">Shop products</a>
+            <a class="btn btn--black" href="#partners">Meet our partners</a>
+            <button class="cart-btn" type="button" data-open-cart>🛒 Cart <span class="cart-count" data-cart-count>0</span></button>
+          </div>
+        </div>
+        <div class="mk-hero__side">
+          <div><span class="i" aria-hidden="true">🌍</span><span><b>Country of origin</b><br><span class="small">Every product shows its partner’s country.</span></span></div>
+          <div><span class="i" aria-hidden="true">🤝</span><span><b>Approved partners</b><br><span class="small">Businesses are reviewed by PAUM leadership.</span></span></div>
+          <div><span class="i" aria-hidden="true">💬</span><span><b>Simple ordering</b><br><span class="small">Send your order to PAUM on WhatsApp.</span></span></div>
+          <div><span class="i" aria-hidden="true">📦</span><span><b>Clear policies</b><br><span class="small"><a href="#policies">Payment, shipping &amp; returns</a></span></span></div>
+        </div>
+      </div>
+    </section>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <section class="section section--light" id="shop">
+      <div class="container">
+        <div class="notice mb-0" style="margin-bottom:1.5rem">
+          <strong>Preview catalog.</strong> All products and partners shown are <em>sample listings</em> for layout review. Real products will appear once partner businesses are approved by PAUM leadership.
+        </div>
+
+        <div class="section-head mt-2" style="margin-bottom:1.2rem">
+          <span class="kicker">Shop by Category</span>
+          <h2>Products</h2>
+        </div>
+        <div class="cat-strip" id="cat-chips" role="group" aria-label="Product categories"></div>
+
+        <div class="toolbar mt-1">
+          <div><label for="f-search">Search</label><input id="f-search" type="search" placeholder="Search products or partners"></div>
+          <div><label for="f-country">Country</label><select id="f-country"><option value="all">All countries</option></select></div>
+          <div><label for="f-sort">Sort by</label>
+            <select id="f-sort">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div style="min-width:auto"><b id="result-count" aria-live="polite"></b></div>
+        </div>
+
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <section class="section section--gold" id="partners">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Partner Businesses</span>
+          <h2>Our African Business Partners</h2>
+          <p class="lead">Each partner profile shows the business, its country, its story, and its authorized representative.</p>
+        </div>
+        <div class="grid grid--2" id="partner-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--pattern" id="become-partner">
+      <div class="container split">
+        <div>
+          <span class="kicker">Become a Partner</span>
+          <h2>Sell With PAUM AfriBiz Connect</h2>
+          <p>African entrepreneurs and diaspora-owned businesses are invited to apply. Partners are listed only after review and approval by PAUM leadership.</p>
+          <h3 class="mt-1">We will ask for:</h3>
+          <ul class="checklist">
+            <li>The business’s full name and country</li>
+            <li>A brief business profile</li>
+            <li>Its official logo or an approved photograph</li>
+            <li>The name of its authorized representative</li>
+            <li>Product photos, descriptions, and prices</li>
+            <li>Written authorization to use its name and logo</li>
+          </ul>
+        </div>
+        <div class="card card--light">
+          <h3>Partner Application</h3>
+          <form class="form" data-wa-form="Marketplace Partner Application">
+            <div><label for="b-name">Business name</label><input id="b-name" name="Business" required></div>
+            <div class="form-row">
+              <div><label for="b-country">Country</label><input id="b-country" name="Country" required></div>
+              <div><label for="b-rep">Authorized representative</label><input id="b-rep" name="Representative" required></div>
+            </div>
+            <div><label for="b-cat">Main product category</label>
+              <select id="b-cat" name="Category" required>
+                <option value="">Choose one…</option>
+                <option>Textiles &amp; Fashion</option><option>Art &amp; Carvings</option><option>Jewelry &amp; Beads</option>
+                <option>Food &amp; Spices</option><option>Natural Beauty</option><option>Books &amp; Education</option><option>Home &amp; Décor</option><option>Other</option>
+              </select>
+            </div>
+            <div><label for="b-about">About your business</label><textarea id="b-about" name="About" required></textarea></div>
+            <label class="checkbox"><input type="checkbox" name="Authorizes use of name and logo" required> We authorize PAUM to display our business name and logo once approved.</label>
+            <button class="btn btn--green" type="submit">Send application via WhatsApp</button>
+            <p class="notice" data-done hidden><strong>Thank you.</strong> Press send in WhatsApp to deliver your application.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="policies">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Customer Information</span>
+          <h2>Ordering, Payment, Shipping &amp; Returns</h2>
+          <p class="notice"><strong>Draft policies.</strong> Final terms will be confirmed by PAUM before the marketplace opens for live orders.</p>
+        </div>
+        <div class="policy">
+          <details open>
+            <summary>How to order</summary>
+            <div><ol>
+              <li>Add products to your cart.</li>
+              <li>Open the cart, enter your name and shipping address, and press <b>Send order via WhatsApp</b>.</li>
+              <li>PAUM confirms availability, shipping cost, and total with you on WhatsApp before any payment.</li>
+            </ol></div>
+          </details>
+          <details>
+            <summary>Payment</summary>
+            <div><p>Payment is arranged after your order is confirmed. Accepted methods (for example mobile money, bank transfer, or card through an online checkout) will be listed here once PAUM selects its payment provider.</p><p class="mb-0">Never send payment before receiving an order confirmation from PAUM’s official number, +231 776 873 650.</p></div>
+          </details>
+          <details>
+            <summary>Shipping &amp; delivery</summary>
+            <div><p class="mb-0">Products ship from the partner’s country. Shipping cost and estimated delivery time depend on the destination and are confirmed with you before payment. Tracking details are shared when available.</p></div>
+          </details>
+          <details>
+            <summary>Returns &amp; exchanges</summary>
+            <div><p class="mb-0">If an item arrives damaged or is not as described, contact PAUM on WhatsApp within 7 days of delivery with photos of the item. Food and personal-care products cannot be returned once opened. Final return terms will be confirmed per partner.</p></div>
+          </details>
+          <details>
+            <summary>Questions</summary>
+            <div><p class="mb-0">WhatsApp / Tel: <a href="https://wa.me/231776873650" target="_blank" rel="noopener">+231 776 873 650</a></p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-band__inner">
+          <img src="../assets/img/logo.jpg" alt="" loading="lazy">
+          <div><h2>Part of the Pan-African Unification Movement</h2><p>The marketplace supports PAUM’s goal of African economic cooperation and self-reliance.</p></div>
+          <a class="btn btn--black" href="../index.html">Visit PAUM →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cart" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer__head"><h2>Your Cart</h2><button class="drawer__close" type="button">Close ✕</button></div>
+    <div class="drawer__body" id="cart-lines"></div>
+    <div class="drawer__foot">
+      <div class="cart-total"><span>Subtotal</span><span id="cart-total">$0.00</span></div>
+      <form class="form" id="checkout">
+        <div><label for="c-name">Your name</label><input id="c-name" name="name" required autocomplete="name"></div>
+        <div><label for="c-addr">Shipping address &amp; country</label><textarea id="c-addr" name="address" required style="min-height:70px"></textarea></div>
+        <div><label for="c-notes">Notes (optional)</label><input id="c-notes" name="notes"></div>
+        <button class="btn btn--green" type="submit">Send order via WhatsApp</button>
+        <small>Shipping and payment are confirmed with you before you pay.</small>
+      </form>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+
+  <button class="cart-btn" type="button" data-open-cart style="position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:var(--shadow)">🛒 <span class="cart-count" data-cart-count>0</span></button>
+
+  <div id="site-footer"></div>
+  <script src="../js/site.js"></script>
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

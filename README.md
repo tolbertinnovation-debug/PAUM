@@ -1,0 +1,58 @@
+# PAUM — Pan-African Unification Movement website
+
+Static website for PAUM and its African Marketplace (PAUM AfriBiz Connect).
+Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static host
+(GitHub Pages, Netlify, Cloudflare Pages) or used as the design reference for Strikingly.
+
+## Pages
+
+| Page | File | Notes |
+|---|---|---|
+| Home | `index.html` | Photo + intro, mission/vision/goal, leadership, projects, partners, upcoming activities |
+| About PAUM | `about.html` | Mission, vision, goal, 6 core objectives, values, org goals, 2024 incorporation milestone. **Full history held back until approved.** |
+| Leadership | `leadership.html` | President Agnes W. Rue, CEO Ezekiel Khepera Rakhuten; Executive Committee pending |
+| Projects | `projects.html` | Active programs vs. developing initiatives, clearly labelled. No paid positions advertised. |
+| Ancestral Page | `ancestral.html` | Weheme Mesu artwork, Eye of Heru, Ma'at, teachings + remembrance slots awaiting PAUM content |
+| News & Events | `news.html` | PAUM announcements, events calendar, external African news sources |
+| Join & Contact | `join.html` | Membership **inquiry** (not registration), volunteer grant writer, partnership requirements, contact |
+| African Marketplace | `marketplace/index.html` | Categories, country filter, search, cart, partner profiles, partner application, ordering/payment/shipping/returns |
+
+## Editing guide (for Steve Biko / PAUM media team)
+
+- **Navigation, phone number, email, footer:** `js/site.js` (top of file). Edit once, every page updates.
+  Add the official email in `CONTACT.email` when confirmed.
+- **Colors and fonts:** `css/style.css` → `:root` variables. Text always sits on gold panels.
+- **Marketplace products, categories and partners:** `marketplace/products.js`. Every current entry is a
+  **sample** (`sample: true`) for layout review — replace with approved partners and real products.
+  Product photos go in `marketplace/img/` and are referenced as `image: "img/file.jpg"`.
+- **Leader photos:** replace the initials block in `leadership.html` with an `<img>` (comment in file).
+- **Images:** `assets/img/`.
+
+## Forms and orders
+
+There is no server yet. The membership inquiry, partner application and marketplace checkout open
+**WhatsApp** with the message pre-filled for PAUM at +231 776 873 650. When an online payment provider is
+chosen (Strikingly Simple Store, Shopify, Stripe, PayPal, mobile money), the cart can be connected to it.
+
+## Content rules honored (from PAUM leadership)
+
+- No partner (including PROSA) is shown as official; marketplace partners are placeholders marked "Pending approval".
+- Detailed history/foundation is not published — marked "coming soon".
+- No employment, salaries or stipends advertised; opportunities are marked volunteer.
+- Membership is an inquiry only; forms remain with President Agnes W. Rue.
+- Back to Timbuktu emblem excluded from branding.
+
+## Open questions for the next discussion
+
+- Strikingly: which store features does the current plan include (product count, online payments,
+  shipping rules)? Is an upgrade needed, or should the marketplace run on this code with a payment provider?
+- Official email and domain names; who holds the domain/registrar accounts (should be PAUM).
+- Payment methods to accept; shipping regions; final return policy.
+- Executive Committee bios/photos, approved partner details, ancestral content.
+
+## Run locally
+
+```
+python3 -m http.server 8000
+# open http://localhost:8000
+```
