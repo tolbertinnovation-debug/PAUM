@@ -27,6 +27,8 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
   Product photos go in `marketplace/img/` and are referenced as `image: "img/file.jpg"`.
 - **Leader photos:** replace the initials block in `leadership.html` with an `<img>` (comment in file).
 - **Images:** `assets/img/`.
+- **After changing CSS or JavaScript:** raise the version number in every page's links (e.g. `style.css?v=2` → `?v=3`)
+  so visitors' browsers load the new file instead of a cached copy.
 
 ## Forms and orders
 
