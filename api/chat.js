@@ -6,7 +6,7 @@
 //   GRANDPA_AI_API_KEY   (required) the Grandpa AI API key
 //   GRANDPA_AI_API_URL   (required) the chat endpoint, OpenAI-compatible
 //                        e.g. https://api.example.com/v1/chat/completions
-//   GRANDPA_AI_MODEL     (optional) model name, if the service needs one
+//   GRANDPA_AI_MODEL     (optional) model name, if the service needs one (GRANDPA_MODEL also accepted)
 //   ALLOWED_ORIGINS      (optional) extra sites allowed to call this API, comma-separated,
 //                        e.g. https://tolbertinnovation-debug.github.io
 "use strict";
@@ -107,7 +107,11 @@ module.exports = async function handler(req, res) {
   if (!messages) return res.status(400).json({ error: "Please send a message." });
 
   const payload = { messages: [{ role: "system", content: SYSTEM_PROMPT }].concat(messages), max_tokens: 500, temperature: 0.7 };
-  if (process.env.GRANDPA_AI_MODEL) payload.model = process.env.GRANDPA_AI_MODEL;
+  const model = process.env.GRANDPA_AI_MODEL || process.env.GRANDPA_MODEL;
+  if (model) payload.model = model;
+  const fail = (status, detail) => res.status(status).json({
+    error: "The Ancestors could not be reached just now. Please try again shortly. (" + detail + ")",
+  });
 
   try {
     const r = await fetch(url, {
@@ -119,16 +123,17 @@ module.exports = async function handler(req, res) {
     const data = await r.json().catch(() => null);
     if (!r.ok) {
       console.error("Grandpa AI error", r.status, JSON.stringify(data).slice(0, 500));
-      return res.status(502).json({ error: "The Ancestors could not be reached just now. Please try again shortly." });
+      return fail(502, "Grandpa AI replied with code " + r.status);
     }
     const reply = extractReply(data).trim();
     if (!reply) {
       console.error("Grandpa AI: unrecognised response", JSON.stringify(data).slice(0, 500));
-      return res.status(502).json({ error: "The Ancestors could not be reached just now. Please try again shortly." });
+      return fail(502, data ? "unrecognised reply format" : "reply was not JSON");
     }
     return res.status(200).json({ reply: reply.slice(0, 4000) });
   } catch (err) {
-    console.error("Grandpa AI request failed", err && err.message);
-    return res.status(504).json({ error: "The Ancestors could not be reached just now. Please try again shortly." });
+    const why = (err && err.cause && err.cause.code) || (err && err.name) || "network error";
+    console.error("Grandpa AI request failed", why, err && err.message);
+    return fail(504, why === "TimeoutError" ? "Grandpa AI took too long" : "could not connect: " + why);
   }
 };
