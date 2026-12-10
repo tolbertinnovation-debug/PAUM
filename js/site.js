@@ -12,6 +12,14 @@
   };
   window.PAUM_CONTACT = CONTACT;
 
+  // Grandpa Rakhuten chatbot. On Vercel it talks to /api/chat on the same site.
+  // To show it on GitHub Pages too, set remoteEndpoint to the Vercel address,
+  // e.g. "https://paum.vercel.app/api/chat" (and add the GitHub Pages address to ALLOWED_ORIGINS on Vercel).
+  var CHATBOT = {
+    name: "Grandpa Rakhuten",
+    remoteEndpoint: "",
+  };
+
   var NAV = [
     { id: "home", label: "Home", href: "index.html" },
     { id: "about", label: "About PAUM", href: "about.html" },
@@ -111,6 +119,120 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
+
+  // ---------- Grandpa Rakhuten chat ----------
+  (function () {
+    var host = location.hostname;
+    var endpoint = /github\.io$/.test(host) ? CHATBOT.remoteEndpoint : "/api/chat";
+    if (!endpoint || location.protocol === "file:") return;
+
+    var KEY = "paum-chat-v1";
+    var history = [];
+    try { history = JSON.parse(sessionStorage.getItem(KEY) || "[]") || []; } catch (e) { history = []; }
+    var busy = false;
+
+    var root = document.createElement("div");
+    root.className = "chat";
+    root.innerHTML =
+      '<button class="chat__fab" type="button" aria-expanded="false" aria-controls="chat-panel">' +
+        '<img src="' + base + 'assets/img/logo.jpg" alt="" width="40" height="40">' +
+        '<span><b>Talk to the Ancestors</b><small>' + CHATBOT.name + "</small></span>" +
+      "</button>" +
+      '<section class="chat__panel" id="chat-panel" role="dialog" aria-label="Chat with ' + CHATBOT.name + '" hidden>' +
+        '<header class="chat__head">' +
+          '<img src="' + base + 'assets/img/logo.jpg" alt="" width="44" height="44">' +
+          "<div><b>" + CHATBOT.name + "</b><small>Ancestral wisdom guide · powered by Grandpa AI</small></div>" +
+          '<button class="chat__close" type="button" aria-label="Close chat">×</button>' +
+        "</header>" +
+        '<p class="chat__note">An AI guide inspired by ancestral wisdom, not a real person or spirit. Please don’t share private information.</p>' +
+        '<div class="chat__log" aria-live="polite"></div>' +
+        '<div class="chat__starters"></div>' +
+        '<form class="chat__form">' +
+          '<label class="sr-only" for="chat-input">Your message</label>' +
+          '<textarea id="chat-input" rows="1" maxlength="1200" placeholder="Speak, my child…" required></textarea>' +
+          '<button class="chat__send" type="submit" aria-label="Send">➤</button>' +
+        "</form>" +
+      "</section>";
+    document.body.appendChild(root);
+
+    var fab = root.querySelector(".chat__fab");
+    var panel = root.querySelector(".chat__panel");
+    var log = root.querySelector(".chat__log");
+    var form = root.querySelector(".chat__form");
+    var input = root.querySelector("textarea");
+    var starters = root.querySelector(".chat__starters");
+    var sendBtn = root.querySelector(".chat__send");
+
+    function bubble(role, text) {
+      var d = document.createElement("div");
+      d.className = "chat__msg chat__msg--" + role;
+      d.textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+    function render() {
+      log.innerHTML = "";
+      bubble("assistant", "Welcome, beloved. I am " + CHATBOT.name + ". Sit with me a while. What wisdom do you seek from the Ancestors today?");
+      history.forEach(function (m) { bubble(m.role, m.content); });
+      starters.hidden = history.length > 0;
+    }
+    ["What is Sankofa?", "Teach me about Ma’at", "How can I join PAUM?", "Share a proverb for today"].forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = q;
+      b.addEventListener("click", function () { send(q); });
+      starters.appendChild(b);
+    });
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      fab.setAttribute("aria-expanded", open ? "true" : "false");
+      root.classList.toggle("is-open", open);
+      if (open) { if (!log.childElementCount) render(); input.focus(); }
+    }
+    fab.addEventListener("click", function () { setOpen(panel.hidden); });
+    root.querySelector(".chat__close").addEventListener("click", function () { setOpen(false); fab.focus(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); fab.focus(); } });
+
+    function send(text) {
+      text = (text || "").trim();
+      if (!text || busy) return;
+      busy = true; sendBtn.disabled = true; starters.hidden = true;
+      history.push({ role: "user", content: text });
+      bubble("user", text);
+      input.value = "";
+      var wait = bubble("assistant", "…");
+      wait.classList.add("chat__msg--wait");
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.slice(-12) }),
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          wait.remove();
+          if (x.ok && x.d.reply) {
+            history.push({ role: "assistant", content: x.d.reply });
+            bubble("assistant", x.d.reply);
+          } else {
+            history.pop();
+            bubble("error", x.d.error || "The Ancestors could not be reached just now. Please try again shortly.");
+          }
+        })
+        .catch(function () {
+          wait.remove(); history.pop();
+          bubble("error", "The Ancestors could not be reached just now. Please check your connection and try again.");
+        })
+        .then(function () {
+          busy = false; sendBtn.disabled = false;
+          try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch (e) {}
+        });
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); }
+    });
+  })();
 
   // WhatsApp-composed inquiry forms (no server needed). Any <form data-wa-form> is sent as a WhatsApp message.
   document.querySelectorAll("form[data-wa-form]").forEach(function (form) {

@@ -888,6 +888,49 @@ a.partner-logo:hover .partner-logo__link { color: var(--green-deep); text-decora
 .mk-hero__logo { float: right; width: 150px; height: 150px; border-radius: 50%; margin: 0 0 1rem 1.5rem; box-shadow: 0 0 0 4px var(--black), var(--shadow); }
 @media (max-width: 600px) { .mk-hero__logo { float: none; width: 96px; height: 96px; margin: 0 0 1rem; } }
 
+/* ---------- Grandpa Rakhuten chat ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.chat { position: fixed; right: 18px; bottom: 18px; z-index: 60; font-family: var(--font-body); }
+.chat__fab {
+  display: flex; align-items: center; gap: .6rem; padding: .4rem 1rem .4rem .4rem; border-radius: 999px; cursor: pointer; font: inherit;
+  background: var(--black); color: var(--gold); border: 2px solid var(--gold); box-shadow: var(--shadow-lg); text-align: left;
+  transition: transform .2s var(--ease);
+}
+.chat__fab:hover { transform: translateY(-2px); }
+.chat__fab img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--gold); }
+.chat__fab b { display: block; font-size: .92rem; line-height: 1.1; }
+.chat__fab small { display: block; font-size: .74rem; color: #f5e6b8; }
+.chat.is-open .chat__fab { display: none; }
+.chat__panel {
+  width: min(380px, calc(100vw - 24px)); height: min(600px, calc(100vh - 36px)); display: flex; flex-direction: column;
+  background: var(--gold-cream); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); border: 2px solid var(--black);
+}
+.chat__panel[hidden] { display: none; }
+.chat__head { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; background: var(--black); color: var(--gold); border-bottom: 4px solid; border-image: linear-gradient(to right, var(--red) 0 33.3%, var(--black) 33.3% 66.6%, var(--green) 66.6%) 1; }
+.chat__head img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold); }
+.chat__head b { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+.chat__head small { display: block; font-size: .74rem; color: #f5e6b8; }
+.chat__head div { flex: 1; }
+.chat__close { background: none; border: 0; color: var(--gold); font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 0 .2rem; }
+.chat__note { margin: 0; padding: .5rem 1rem; font-size: .74rem; color: var(--ink-soft); background: var(--gold-pale); border-bottom: 1px solid var(--line); }
+.chat__log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+.chat__msg { max-width: 86%; padding: .6rem .85rem; border-radius: 14px; font-size: .95rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat__msg--assistant { align-self: flex-start; background: var(--gold); color: var(--black); border-bottom-left-radius: 4px; }
+.chat__msg--user { align-self: flex-end; background: var(--green); color: #fff; border-bottom-right-radius: 4px; }
+.chat__msg--error { align-self: flex-start; background: #fff; color: var(--red-deep); border: 1px solid var(--red); }
+.chat__msg--wait { animation: chatPulse 1.2s ease-in-out infinite; }
+@keyframes chatPulse { 50% { opacity: .45; } }
+.chat__starters { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .6rem; }
+.chat__starters[hidden] { display: none; }
+.chat__starters button { font: inherit; font-size: .8rem; font-weight: 700; padding: .35rem .7rem; border-radius: 999px; border: 1px solid var(--black); background: #fff; color: var(--black); cursor: pointer; }
+.chat__starters button:hover { background: var(--gold); }
+.chat__form { display: flex; gap: .5rem; padding: .7rem; border-top: 1px solid var(--line); background: #fff; }
+.chat__form textarea { flex: 1; resize: none; min-height: 44px; height: 44px; font: inherit; font-size: .95rem; padding: .6rem .8rem; border-radius: 12px; border: 1px solid var(--line); max-height: 120px; }
+.chat__send { width: 44px; border-radius: 12px; border: 0; background: var(--green); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.chat__send:disabled { opacity: .5; cursor: wait; }
+@media (max-width: 520px) { .chat { right: 12px; bottom: 12px; } .chat__fab b { font-size: .85rem; } }
+@media (prefers-reduced-motion: reduce) { .chat__msg--wait { animation: none; } }
+
 /* ---------- Green sections (.section--pattern) ----------
    Per PAUM's rule, readable text always sits on a gold panel:
    section headings and free text get a gold .panel; cards keep their own gold surfaces. */
