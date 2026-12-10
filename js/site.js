@@ -135,12 +135,12 @@
     root.className = "chat";
     root.innerHTML =
       '<button class="chat__fab" type="button" aria-expanded="false" aria-controls="chat-panel">' +
-        '<img src="' + base + 'assets/img/logo.jpg" alt="" width="40" height="40">' +
+        '<img src="' + base + 'assets/img/grandpa-rakhuten.jpg" alt="" width="48" height="48">' +
         '<span><b>Talk to the Ancestors</b><small>' + CHATBOT.name + "</small></span>" +
       "</button>" +
       '<section class="chat__panel" id="chat-panel" role="dialog" aria-label="Chat with ' + CHATBOT.name + '" hidden>' +
         '<header class="chat__head">' +
-          '<img src="' + base + 'assets/img/logo.jpg" alt="" width="44" height="44">' +
+          '<img src="' + base + 'assets/img/grandpa-rakhuten.jpg" alt="' + CHATBOT.name + '" width="48" height="48">' +
           "<div><b>" + CHATBOT.name + "</b><small>Ancestral wisdom guide · powered by Grandpa AI</small></div>" +
           '<button class="chat__close" type="button" aria-label="Close chat">×</button>' +
         "</header>" +
