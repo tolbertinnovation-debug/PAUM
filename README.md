@@ -30,8 +30,11 @@ never placed in the website code, so visitors chat without ever seeing it.
 2. Import `tolbertinnovation-debug/PAUM`. Framework preset: **Other**. Leave the build command and output directory empty.
 3. Under **Environment Variables**, add:
    - `GRANDPA_AI_API_KEY`: the Grandpa AI API key (secret)
-   - `GRANDPA_AI_API_URL`: Grandpa AI's chat endpoint (OpenAI-compatible "chat completions" format)
-   - `GRANDPA_AI_MODEL`: the model name, if Grandpa AI requires one
+   - `GRANDPA_AI_API_URL` (optional): defaults to `https://libgrandpaai.com/v1/chat/completions`
+   - `GRANDPA_AI_MODEL` (optional): defaults to `grandpa-ai`
+
+   Grandpa AI's API docs: https://libgrandpaai.com/developers.html. One key allows 20 requests a minute,
+   shared by all visitors.
 4. Click **Deploy**. Vercel publishes the default branch and redeploys on every merge.
 5. Optional: add the domain `paum54.africa` under **Settings → Domains**.
 

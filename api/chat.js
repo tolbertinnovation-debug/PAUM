@@ -4,13 +4,15 @@
 //
 // Environment variables (Vercel → Project → Settings → Environment Variables):
 //   GRANDPA_AI_API_KEY   (required) the Grandpa AI API key
-//   GRANDPA_AI_API_URL   (required) the chat endpoint, OpenAI-compatible
-//                        e.g. https://api.example.com/v1/chat/completions
-//   GRANDPA_AI_MODEL     (optional) model name, if the service needs one (GRANDPA_MODEL also accepted)
+//   GRANDPA_AI_API_URL   (optional) defaults to https://libgrandpaai.com/v1/chat/completions;
+//                        a base address such as https://libgrandpaai.com/v1 also works
+//                        (Grandpa AI docs: https://libgrandpaai.com/developers.html)
+//   GRANDPA_AI_MODEL     (optional) defaults to "grandpa-ai" (GRANDPA_MODEL also accepted)
 //   ALLOWED_ORIGINS      (optional) extra sites allowed to call this API, comma-separated,
 //                        e.g. https://tolbertinnovation-debug.github.io
 "use strict";
 
+const DEFAULT_URL = "https://libgrandpaai.com/v1/chat/completions";
 const MAX_MESSAGES = 12;        // conversation turns sent upstream
 const MAX_CHARS = 1200;         // per visitor message
 const RATE_LIMIT = 20;          // requests per visitor IP
@@ -50,6 +52,14 @@ function allowedOrigin(origin) {
   if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return origin;
   if (/^https:\/\/(www\.)?paum54\.africa$/i.test(origin)) return origin;
   return "";
+}
+
+// Accept either the full chat address or just the base (…/v1).
+function chatUrl(raw) {
+  let u = String(raw || "").trim().replace(/\/+$/, "");
+  if (!u) return DEFAULT_URL;
+  if (!/\/chat\/completions$/.test(u)) u += "/chat/completions";
+  return u;
 }
 
 function rateLimited(ip) {
@@ -95,8 +105,8 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   const key = process.env.GRANDPA_AI_API_KEY;
-  const url = process.env.GRANDPA_AI_API_URL;
-  if (!key || !url) return res.status(503).json({ error: "Grandpa Rakhuten is resting. The chat is not configured yet." });
+  const url = chatUrl(process.env.GRANDPA_AI_API_URL);
+  if (!key) return res.status(503).json({ error: "Grandpa Rakhuten is resting. The chat is not configured yet." });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (rateLimited(ip)) return res.status(429).json({ error: "Let us pause a while, my child. Please try again in a few minutes." });
@@ -107,8 +117,8 @@ module.exports = async function handler(req, res) {
   if (!messages) return res.status(400).json({ error: "Please send a message." });
 
   const payload = { messages: [{ role: "system", content: SYSTEM_PROMPT }].concat(messages), max_tokens: 500, temperature: 0.7 };
-  const model = process.env.GRANDPA_AI_MODEL || process.env.GRANDPA_MODEL;
-  if (model) payload.model = model;
+  payload.model = (process.env.GRANDPA_AI_MODEL || process.env.GRANDPA_MODEL || "grandpa-ai").trim();
+  payload.grandpa = { persona: "culture" };
   const fail = (status, detail) => res.status(status).json({
     error: "The Ancestors could not be reached just now. Please try again shortly. (" + detail + ")",
   });
@@ -123,7 +133,11 @@ module.exports = async function handler(req, res) {
     const data = await r.json().catch(() => null);
     if (!r.ok) {
       console.error("Grandpa AI error", r.status, JSON.stringify(data).slice(0, 500));
-      return fail(502, "Grandpa AI replied with code " + r.status);
+      const code = data && data.error && (data.error.code || data.error.type);
+      if (r.status === 429) {
+        return res.status(429).json({ error: "Many people are speaking with the Ancestors right now. Please wait a minute and try again." + (code ? " (" + code + ")" : "") });
+      }
+      return fail(502, "Grandpa AI replied with code " + r.status + (code ? ": " + code : ""));
     }
     const reply = extractReply(data).trim();
     if (!reply) {
