@@ -918,8 +918,16 @@ a.partner-logo:hover .partner-logo__link { color: var(--green-deep); text-decora
 .chat__msg--assistant { align-self: flex-start; background: var(--gold); color: var(--black); border-bottom-left-radius: 4px; }
 .chat__msg--user { align-self: flex-end; background: var(--green); color: #fff; border-bottom-right-radius: 4px; }
 .chat__msg--error { align-self: flex-start; background: #fff; color: var(--red-deep); border: 1px solid var(--red); }
-.chat__msg--wait { animation: chatPulse 1.2s ease-in-out infinite; }
-@keyframes chatPulse { 50% { opacity: .45; } }
+.chat__typing { align-self: flex-start; display: flex; align-items: center; gap: .6rem; }
+.chat__typing img { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; flex: none; }
+.chat__typing div { background: var(--gold); border-radius: 14px; border-bottom-left-radius: 4px; padding: .55rem .85rem; display: flex; flex-direction: column; gap: .3rem; }
+.chat__typing small { font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
+.chat__dots { display: inline-flex; gap: 5px; }
+.chat__dots i { width: 8px; height: 8px; border-radius: 50%; animation: chatBounce 1.2s ease-in-out infinite; }
+.chat__dots i:nth-child(1) { background: var(--red); }
+.chat__dots i:nth-child(2) { background: var(--black); animation-delay: .15s; }
+.chat__dots i:nth-child(3) { background: var(--green); animation-delay: .3s; }
+@keyframes chatBounce { 0%, 60%, 100% { transform: translateY(0); opacity: .55; } 30% { transform: translateY(-6px); opacity: 1; } }
 .chat__starters { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .6rem; }
 .chat__starters[hidden] { display: none; }
 .chat__starters button { font: inherit; font-size: .8rem; font-weight: 700; padding: .35rem .7rem; border-radius: 999px; border: 1px solid var(--black); background: #fff; color: var(--black); cursor: pointer; }
@@ -929,7 +937,7 @@ a.partner-logo:hover .partner-logo__link { color: var(--green-deep); text-decora
 .chat__send { width: 44px; border-radius: 12px; border: 0; background: var(--green); color: #fff; font-size: 1.1rem; cursor: pointer; }
 .chat__send:disabled { opacity: .5; cursor: wait; }
 @media (max-width: 520px) { .chat { right: 12px; bottom: 12px; } .chat__fab b { font-size: .85rem; } }
-@media (prefers-reduced-motion: reduce) { .chat__msg--wait { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .chat__dots i { animation: none; opacity: 1; } }
 
 /* ---------- Green sections (.section--pattern) ----------
    Per PAUM's rule, readable text always sits on a gold panel:
