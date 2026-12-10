@@ -747,6 +747,47 @@ textarea { min-height: 130px; resize: vertical; }
 .empty { background: var(--gold-cream); border: 1.5px dashed var(--line-strong); border-radius: var(--radius); padding: 2.5rem; text-align: center; grid-column: 1 / -1; }
 
 
+/* ---------- Leader photos & biography ---------- */
+.person__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.person__alt { font-style: italic; color: var(--ink-soft); margin: -.3rem 0 .6rem; font-size: .95rem; }
+.person .link-arrow { margin-top: auto; padding-top: .4rem; }
+
+.person-mini { display: grid !important; grid-template-columns: 64px 1fr; gap: 1rem; align-items: center; }
+.person-mini img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 2px solid var(--green); }
+.person-mini h3 { margin-bottom: .2rem; }
+
+.bio__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.bio__photo { position: sticky; top: 100px; }
+.bio__photo .framed { border: 0; box-shadow: var(--shadow-lg); }
+.bio__card {
+  display: grid; gap: .15rem; margin-top: 1rem; padding: 1.1rem 1.3rem; border: 0;
+  background: var(--gold); color: var(--ink-soft); border-radius: var(--radius-sm); font-size: .92rem;
+  border-left: 6px solid var(--green); box-shadow: var(--shadow-sm);
+}
+.bio__card b { font-family: var(--font-display); font-size: 1.25rem; color: var(--black); }
+.bio__body { padding: clamp(1.6rem, 4vw, 3rem); }
+.bio__body h2 { margin-bottom: .2rem; }
+.bio__alt { color: var(--ink-soft); font-size: 1.02rem; margin-bottom: 1.2rem; }
+.bio__body h3 {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: 2rem 0 .6rem;
+  padding-top: 1.4rem; border-top: 1px solid var(--line);
+}
+.bio__vision { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1.4rem; margin-bottom: .5rem; }
+.bio__quote {
+  margin: 0 0 1.2rem; padding: 1.2rem 1.4rem; background: var(--gold-light); border-radius: var(--radius-sm);
+  border-left: 5px solid var(--red); font-size: 1.08rem;
+}
+.bio__quote p { margin: 0; }
+.bio__motto {
+  margin: 1.8rem 0 0 !important; padding-top: 1.2rem; border-top: 1px solid var(--line);
+  font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red-deep); text-align: center;
+}
+@media (max-width: 900px) {
+  .bio__grid { grid-template-columns: 1fr; }
+  .bio__photo { position: static; max-width: 460px; }
+}
+@media (max-width: 600px) { .bio__vision { grid-template-columns: 1fr; } }
+
 /* ---------- Green sections (.section--pattern) ----------
    Per PAUM's rule, readable text always sits on a gold panel:
    section headings and free text get a gold .panel; cards keep their own gold surfaces. */
