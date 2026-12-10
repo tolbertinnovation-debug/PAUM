@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
 | Projects | `projects.html` | Active programs vs. developing initiatives, clearly labelled. No paid positions advertised. |
 | Ancestral Page | `ancestral.html` | Weheme Mesu artwork, Eye of Heru, Ma'at, teachings + remembrance slots awaiting PAUM content |
 | News & Events | `news.html` | PAUM announcements, events calendar, external African news sources |
-| Join & Contact | `join.html` | Membership **inquiry** (not registration), volunteer grant writer, partnership requirements, contact |
+| Join & Contact | `join.html` | Membership **inquiry** (not registration), volunteer grant writer, partner logos (Tolbert Innovation Hub, The African School of Linguistics) and partnership requirements, contact |
 | African Marketplace | `marketplace/index.html` | Categories, country filter, search, cart, partner profiles, partner application, ordering/payment/shipping/returns |
 
 ## Editing guide (for Steve Biko / PAUM media team)
