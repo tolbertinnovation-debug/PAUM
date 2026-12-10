@@ -497,6 +497,8 @@ figcaption { background: var(--gold-cream); padding: .85rem 1.1rem; font-size: .
   box-shadow: 0 0 0 8px rgba(242,201,76,.35), var(--shadow-lg);
 }
 .market-promo__art .seal small { display: block; font-family: var(--font-body); font-weight: 800; font-size: .72rem; letter-spacing: .16em; color: var(--red-deep); margin-top: .6rem; }
+.market-promo__logo { width: min(280px, 80%); height: auto; border-radius: var(--radius); border: 4px solid var(--gold); box-shadow: 0 0 0 8px rgba(242,201,76,.35), var(--shadow-lg); }
+.afribiz-logo { width: 120px; height: 120px; border-radius: var(--radius-sm); border: 3px solid var(--black); box-shadow: var(--shadow-sm); margin-bottom: 1rem; }
 .market-promo__body { background: var(--gold-cream); padding: clamp(1.8rem, 4vw, 3rem); }
 @media (max-width: 860px) { .market-promo { grid-template-columns: 1fr; } .market-promo__art { min-height: 260px; } }
 
