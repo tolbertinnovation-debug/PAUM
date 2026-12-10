@@ -7,7 +7,8 @@
   var CONTACT = {
     phoneDisplay: "+231 776 873 650",
     phoneIntl: "231776873650",
-    email: "",   // add once the official email is confirmed
+    email: "paum54.africa@gmail.com",
+    website: "https://www.paum54.africa",
   };
   window.PAUM_CONTACT = CONTACT;
 
