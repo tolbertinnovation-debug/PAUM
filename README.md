@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
 
 | Page | File | Notes |
 |---|---|---|
-| Home | `index.html` | CEO portrait in regalia + intro (certification photo kept on the About page), mission/vision/goal, leadership, projects, partner logos, marketplace, upcoming activities |
+| Home | `index.html` | CEO formal portrait + intro (certification photo kept on the About page), mission/vision/goal, leadership, projects, partner logos, marketplace, upcoming activities |
 | About PAUM | `about.html` | Mission, vision, goal, 6 core objectives, values, org goals, 2024 incorporation milestone. **Full history held back until approved.** |
 | Leadership | `leadership.html` | President Agnes W. Rue (PAUM Liberia); Founder & CEO Ezekiel Tolbert (Ezekiel Khepera Rakhuten) and Co-Founder & Officer Shai Kwei-Armah, each with full biography and photo (in `assets/img/leaders/`); Executive Committee pending |
 | Projects | `projects.html` | Active programs vs. developing initiatives, clearly labelled. No paid positions advertised. |
