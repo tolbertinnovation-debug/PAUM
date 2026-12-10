@@ -281,10 +281,13 @@ strong, b { font-weight: 700; }
     var(--black);
 }
 .section--pattern {
-  background-color: var(--gold-pale);
+  color: var(--gold-light);
+  background-color: var(--green-deep);
   background-image:
-    radial-gradient(rgba(201,154,30,.22) 1.2px, transparent 1.4px);
-  background-size: 22px 22px;
+    radial-gradient(rgba(242,201,76,.16) 1.2px, transparent 1.4px),
+    radial-gradient(ellipse at 0% 0%, rgba(11,107,46,.9), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(11,107,46,.7), transparent 55%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
 }
 .section-head { max-width: 720px; margin-bottom: clamp(1.8rem, 4vw, 2.8rem); }
 .section-head--center { margin-inline: auto; text-align: center; }
@@ -743,6 +746,39 @@ textarea { min-height: 130px; resize: vertical; }
 .policy ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
 
 .empty { background: var(--gold-cream); border: 1.5px dashed var(--line-strong); border-radius: var(--radius); padding: 2.5rem; text-align: center; grid-column: 1 / -1; }
+
+
+/* ---------- Green sections (.section--pattern) ----------
+   Text placed directly on the green turns light gold; cards and panels inside keep their gold surfaces. */
+.section--pattern :is(h1, h2, h3, h4) { color: var(--gold); }
+.section--pattern .kicker { color: var(--gold-light); }
+.section--pattern .kicker::before { box-shadow: 0 0 0 1px rgba(242,201,76,.7); }
+.section--pattern :is(.lead, .muted) { color: rgba(248,227,161,.88); }
+.section--pattern a:not(.btn) { color: var(--gold); }
+.section--pattern a:not(.btn):hover { color: #fff; }
+.section--pattern .btn--outline { color: var(--gold-light); border-color: var(--gold-light); }
+.section--pattern .btn--outline:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.section--pattern .checklist li::before {
+  background-color: var(--gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230A4A22' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7'/%3E%3C/svg%3E");
+}
+/* Restore dark ink inside gold panels within green sections */
+.section--pattern :is(.card, .notice, .pillars, .market-promo__body, .remembrance, .policy, .event, .empty) {
+  color: var(--ink);
+}
+.section--pattern :is(.card, .pillars, .market-promo__body, .remembrance, .event) :is(h1, h2, h3, h4) { color: var(--black); }
+.section--pattern :is(.card, .pillars, .market-promo__body, .remembrance, .event) .kicker { color: var(--green-deep); }
+.section--pattern :is(.card, .pillars, .market-promo__body, .remembrance, .event) .kicker::before { box-shadow: none; }
+.section--pattern :is(.card, .pillars, .market-promo__body, .remembrance, .event) :is(.lead, .muted) { color: var(--ink-soft); }
+.section--pattern :is(.card, .notice, .pillars, .market-promo__body, .remembrance, .event) a:not(.btn) { color: var(--red-deep); }
+.section--pattern :is(.card, .notice, .pillars, .market-promo__body, .remembrance, .event) a:not(.btn):hover { color: var(--green-deep); }
+.section--pattern :is(.card, .market-promo__body) .btn--outline { color: var(--ink); border-color: var(--ink); }
+.section--pattern :is(.card, .market-promo__body) .btn--outline:hover { background: var(--black); border-color: var(--black); color: var(--gold); }
+.section--pattern .card .checklist li::before {
+  background-color: var(--green);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23F8E3A1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7'/%3E%3C/svg%3E");
+}
+.section--pattern .card, .section--pattern .pillars, .section--pattern .event { box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 14px 34px rgba(0,0,0,.25); border-color: rgba(242,201,76,.35); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
