@@ -171,6 +171,32 @@
       log.scrollTop = log.scrollHeight;
       return d;
     }
+    // "Grandpa is thinking" indicator: avatar, bouncing dots, and a gently changing caption.
+    var THINKING = [
+      CHATBOT.name + " is thinking…",
+      "Consulting the Ancestors…",
+      "Gathering wisdom from the elders…",
+      "Choosing his words with care…",
+    ];
+    function typing() {
+      var d = document.createElement("div");
+      d.className = "chat__typing";
+      d.setAttribute("role", "status");
+      d.innerHTML =
+        '<img src="' + base + 'assets/img/grandpa-rakhuten.jpg" alt="" width="32" height="32">' +
+        '<div><span class="chat__dots" aria-hidden="true"><i></i><i></i><i></i></span><small></small></div>';
+      var label = d.querySelector("small");
+      var i = 0;
+      label.textContent = THINKING[0];
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      var timer = setInterval(function () {
+        i = (i + 1) % THINKING.length;
+        label.textContent = THINKING[i];
+      }, 3500);
+      return { stop: function () { clearInterval(timer); d.remove(); } };
+    }
+
     function render() {
       log.innerHTML = "";
       bubble("assistant", "Welcome, beloved. I am " + CHATBOT.name + ". Sit with me a while. What wisdom do you seek from the Ancestors today?");
@@ -201,8 +227,7 @@
       history.push({ role: "user", content: text });
       bubble("user", text);
       input.value = "";
-      var wait = bubble("assistant", "…");
-      wait.classList.add("chat__msg--wait");
+      var wait = typing();
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -210,7 +235,7 @@
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (x) {
-          wait.remove();
+          wait.stop();
           if (x.ok && x.d.reply) {
             history.push({ role: "assistant", content: x.d.reply });
             bubble("assistant", x.d.reply);
@@ -220,7 +245,7 @@
           }
         })
         .catch(function () {
-          wait.remove(); history.pop();
+          wait.stop(); history.pop();
           bubble("error", "The Ancestors could not be reached just now. Please check your connection and try again.");
         })
         .then(function () {
