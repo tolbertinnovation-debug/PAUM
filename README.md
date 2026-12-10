@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
 |---|---|---|
 | Home | `index.html` | Photo + intro, mission/vision/goal, leadership, projects, partners, upcoming activities |
 | About PAUM | `about.html` | Mission, vision, goal, 6 core objectives, values, org goals, 2024 incorporation milestone. **Full history held back until approved.** |
-| Leadership | `leadership.html` | President Agnes W. Rue, CEO Ezekiel Khepera Rakhuten; Executive Committee pending |
+| Leadership | `leadership.html` | President Agnes W. Rue; Founder & CEO Ezekiel Tolbert (Ezekiel Khepera Rakhuten) with full biography and photo; Executive Committee pending |
 | Projects | `projects.html` | Active programs vs. developing initiatives, clearly labelled. No paid positions advertised. |
 | Ancestral Page | `ancestral.html` | Weheme Mesu artwork, Eye of Heru, Ma'at, teachings + remembrance slots awaiting PAUM content |
 | News & Events | `news.html` | PAUM announcements, events calendar, external African news sources |
@@ -25,7 +25,7 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
 - **Marketplace products, categories and partners:** `marketplace/products.js`. Every current entry is a
   **sample** (`sample: true`) for layout review — replace with approved partners and real products.
   Product photos go in `marketplace/img/` and are referenced as `image: "img/file.jpg"`.
-- **Leader photos:** replace the initials block in `leadership.html` with an `<img>` (comment in file).
+- **Leader photos:** put photos in `assets/img/leaders/` and replace the initials block in `leadership.html` with an `<img>` (see the CEO card for an example).
 - **Images:** `assets/img/`.
 - **After changing CSS or JavaScript:** raise the version number in every page's links (e.g. `style.css?v=2` → `?v=3`)
   so visitors' browsers load the new file instead of a cached copy.
