@@ -788,6 +788,26 @@ textarea { min-height: 130px; resize: vertical; }
 }
 @media (max-width: 600px) { .bio__vision { grid-template-columns: 1fr; } }
 
+.leaders-list { gap: .8rem; }
+.leaders-list .person-mini { padding: 1.1rem 1.3rem; }
+.leaders-list .person-mini h3 { font-size: 1.12rem; }
+.leaders-list .person-mini p { margin: 0; }
+.person-mini__initials {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--black); color: var(--gold); font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;
+  border: 2px solid var(--red);
+}
+.person-mini:nth-child(3) img { border-color: var(--black); }
+.officers .person__photo span { font-size: 2.6rem; }
+.officers h3 { font-size: 1.18rem; }
+.bio--reverse .bio__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.bio--reverse .bio__photo { order: 2; }
+.bio--reverse .bio__card { border-left-color: var(--red); }
+@media (max-width: 900px) {
+  .bio--reverse .bio__grid { grid-template-columns: 1fr; }
+  .bio--reverse .bio__photo { order: 0; }
+}
+
 /* ---------- Green sections (.section--pattern) ----------
    Per PAUM's rule, readable text always sits on a gold panel:
    section headings and free text get a gold .panel; cards keep their own gold surfaces. */

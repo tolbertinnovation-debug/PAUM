@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
 |---|---|---|
 | Home | `index.html` | Photo + intro, mission/vision/goal, leadership, projects, partners, upcoming activities |
 | About PAUM | `about.html` | Mission, vision, goal, 6 core objectives, values, org goals, 2024 incorporation milestone. **Full history held back until approved.** |
-| Leadership | `leadership.html` | President Agnes W. Rue; Founder & CEO Ezekiel Tolbert (Ezekiel Khepera Rakhuten) with full biography and photo; Executive Committee pending |
+| Leadership | `leadership.html` | President Agnes W. Rue; Founder & CEO Ezekiel Tolbert (Ezekiel Khepera Rakhuten) and Co-Founder & Officer Shai Kwei-Armah, each with full biography and photo; Executive Committee pending |
 | Projects | `projects.html` | Active programs vs. developing initiatives, clearly labelled. No paid positions advertised. |
 | Ancestral Page | `ancestral.html` | Weheme Mesu artwork, Eye of Heru, Ma'at, teachings + remembrance slots awaiting PAUM content |
 | News & Events | `news.html` | PAUM announcements, events calendar, external African news sources |
