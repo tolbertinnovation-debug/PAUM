@@ -15,7 +15,7 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
 | Ancestral Page | `ancestral.html` | Weheme Mesu artwork, Eye of Heru, Ma'at, William R. Tolbert Jr. heritage (reburial scroll, coins, O.A.U. '79), Words of Wisdom gallery, teachings + remembrance |
 | News & Events | `news.html` | PAUM announcements (incl. PAUM × ASL collaboration, Day of Reburial), events calendar, external African news sources |
 | Join & Contact | `join.html` | Membership **inquiry** (not registration), volunteer grant writer, partner logos (Tolbert Innovation Hub, The African School of Linguistics) and partnership requirements, contact |
-| African Marketplace | `marketplace/index.html` | Categories, country filter, search, cart, partner profiles, partner application, ordering/payment/shipping/returns |
+| African Marketplace | `marketplace/index.html` | **Locked — "Coming Soon" page.** The full shop (categories, filters, search, cart, partner profiles, application, policies) is kept in git history; to reopen it run `git checkout 0fec4ba -- marketplace/index.html`, raise the `?v=` number, and restore the marketplace links on the home page, Join page and footer (`js/site.js`). |
 
 ## Editing guide (for Steve Biko / PAUM media team)
 
