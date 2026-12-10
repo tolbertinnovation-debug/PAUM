@@ -116,34 +116,39 @@ module.exports = async function handler(req, res) {
   const messages = cleanMessages(body && body.messages);
   if (!messages) return res.status(400).json({ error: "Please send a message." });
 
-  const payload = { messages: [{ role: "system", content: SYSTEM_PROMPT }].concat(messages), max_tokens: 500, temperature: 0.7 };
+  const payload = { messages: [{ role: "system", content: SYSTEM_PROMPT }].concat(messages), max_tokens: 1500, temperature: 0.7 };
   payload.model = (process.env.GRANDPA_AI_MODEL || process.env.GRANDPA_MODEL || "grandpa-ai").trim();
   payload.grandpa = { persona: "culture" };
   const fail = (status, detail) => res.status(status).json({
     error: "The Ancestors could not be reached just now. Please try again shortly. (" + detail + ")",
   });
 
+  // Grandpa AI uses part of max_tokens before writing, so small limits can return an empty
+  // answer. We send its maximum (1,500) and retry once if the answer is still empty.
+  const ask = () => fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(25000),
+  });
   try {
-    const r = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(25000),
-    });
-    const data = await r.json().catch(() => null);
-    if (!r.ok) {
-      console.error("Grandpa AI error", r.status, JSON.stringify(data).slice(0, 500));
-      const code = data && data.error && (data.error.code || data.error.type);
-      if (r.status === 429) {
-        return res.status(429).json({ error: "Many people are speaking with the Ancestors right now. Please wait a minute and try again." + (code ? " (" + code + ")" : "") });
+    let reply = "";
+    for (let attempt = 0; attempt < 2 && !reply; attempt++) {
+      const r = await ask();
+      const data = await r.json().catch(() => null);
+      if (!r.ok) {
+        console.error("Grandpa AI error", r.status, JSON.stringify(data).slice(0, 500));
+        const code = data && data.error && (data.error.code || data.error.type);
+        if (r.status === 429) {
+          return res.status(429).json({ error: "Many people are speaking with the Ancestors right now. Please wait a minute and try again." + (code ? " (" + code + ")" : "") });
+        }
+        return fail(502, "Grandpa AI replied with code " + r.status + (code ? ": " + code : ""));
       }
-      return fail(502, "Grandpa AI replied with code " + r.status + (code ? ": " + code : ""));
+      if (!data) return fail(502, "reply was not JSON");
+      reply = extractReply(data).trim();
+      if (!reply) console.error("Grandpa AI: empty answer (attempt " + (attempt + 1) + ")", JSON.stringify(data).slice(0, 300));
     }
-    const reply = extractReply(data).trim();
-    if (!reply) {
-      console.error("Grandpa AI: unrecognised response", JSON.stringify(data).slice(0, 500));
-      return fail(502, data ? "unrecognised reply format" : "reply was not JSON");
-    }
+    if (!reply) return fail(502, "empty answer");
     return res.status(200).json({ reply: reply.slice(0, 4000) });
   } catch (err) {
     const why = (err && err.cause && err.cause.code) || (err && err.name) || "network error";
