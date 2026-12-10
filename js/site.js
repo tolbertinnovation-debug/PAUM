@@ -90,7 +90,10 @@
         "</ul></div>" +
       "</div>" +
       '<div class="footer-bottom"><span class="motto">❤️🖤💚 WEHEME MESU — THE REBIRTH</span>' +
-      "© " + year + " Pan-African Unification Movement (PAUM). All rights reserved.</div>" +
+      "© " + year + " Pan-African Unification Movement (PAUM). All rights reserved." +
+      '<a class="powered-by" href="https://www.tolbertinnovationhub.org/" target="_blank" rel="noopener">' +
+        '<img src="' + base + 'assets/img/partners/tolbert-innovation-hub.png" alt="" width="28" height="28" loading="lazy">' +
+        "<span>Website powered by <b>Tolbert Innovation Hub</b></span></a></div>" +
     "</div></footer>";
 
   var h = document.getElementById("site-header");
