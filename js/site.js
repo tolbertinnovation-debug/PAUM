@@ -47,7 +47,7 @@
         '<img src="' + base + 'assets/img/logo.jpg" alt="PAUM logo" width="58" height="58">' +
         '<span><span class="brand__name">PAUM</span><span class="brand__sub">Pan-African Unification Movement</span></span>' +
       "</a>" +
-      '<button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>' +
+      '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle__bars" aria-hidden="true"></span>Menu</button>' +
       '<nav class="main-nav" id="main-nav" aria-label="Main"><ul>' + navHTML() + "</ul></nav>" +
     "</div></header>";
 
@@ -93,11 +93,24 @@
 
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("main-nav");
+  function setMenu(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
     });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  }
+
+  // Soft shadow under the sticky header once the page scrolls.
+  var siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    var onScroll = function () { siteHeader.classList.toggle("is-scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   // WhatsApp-composed inquiry forms (no server needed). Any <form data-wa-form> is sent as a WhatsApp message.

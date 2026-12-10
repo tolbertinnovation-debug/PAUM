@@ -45,7 +45,7 @@
 
     <section class="section section--light" id="shop">
       <div class="container">
-        <div class="notice mb-0" style="margin-bottom:1.5rem">
+        <div class="notice">
           <strong>Preview catalog.</strong> All products and partners shown are <em>sample listings</em> for layout review. Real products will appear once partner businesses are approved by PAUM leadership.
         </div>
 
@@ -66,7 +66,7 @@
               <option value="name">Name A–Z</option>
             </select>
           </div>
-          <div style="min-width:auto"><b id="result-count" aria-live="polite"></b></div>
+          <div><b id="result-count" aria-live="polite"></b></div>
         </div>
 
         <div class="products" id="products"></div>
@@ -188,7 +188,7 @@
   </aside>
   <div class="drawer-backdrop" id="cart-backdrop"></div>
 
-  <button class="cart-btn" type="button" data-open-cart style="position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:var(--shadow)">🛒 <span class="cart-count" data-cart-count>0</span></button>
+  <button class="cart-btn cart-btn--float" type="button" data-open-cart aria-label="Open cart">🛒 <span class="cart-count" data-cart-count>0</span></button>
 
   <div id="site-footer"></div>
   <script src="../js/site.js"></script>
