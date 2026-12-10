@@ -17,6 +17,32 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
 | Join & Contact | `join.html` | Membership **inquiry** (not registration), volunteer grant writer, partner logos (Tolbert Innovation Hub, The African School of Linguistics) and partnership requirements, contact |
 | African Marketplace | `marketplace/index.html` | **Locked — "Coming Soon" page.** The full shop (categories, filters, search, cart, partner profiles, application, policies) is kept in git history; to reopen it run `git checkout 0fec4ba -- marketplace/index.html`, raise the `?v=` number, and restore the marketplace links on the home page, Join page and footer (`js/site.js`). |
 
+
+## Grandpa Rakhuten chatbot and Vercel hosting
+
+The "Talk to the Ancestors" chat (Grandpa Rakhuten) appears on every page when the site runs on Vercel.
+The browser part is in `js/site.js` (`CHATBOT`), the styles are under "Grandpa Rakhuten chat" in `css/style.css`,
+and the server part is `api/chat.js`, a Vercel serverless function. The AI key is kept on Vercel and is
+never placed in the website code, so visitors chat without ever seeing it.
+
+**Put the site on Vercel (one time)**
+1. Sign in at vercel.com with GitHub and choose **Add New → Project**.
+2. Import `tolbertinnovation-debug/PAUM`. Framework preset: **Other**. Leave the build command and output directory empty.
+3. Under **Environment Variables**, add:
+   - `GRANDPA_AI_API_KEY`: the Grandpa AI API key (secret)
+   - `GRANDPA_AI_API_URL`: Grandpa AI's chat endpoint (OpenAI-compatible "chat completions" format)
+   - `GRANDPA_AI_MODEL`: the model name, if Grandpa AI requires one
+4. Click **Deploy**. Vercel publishes the default branch and redeploys on every merge.
+5. Optional: add the domain `paum54.africa` under **Settings → Domains**.
+
+To change the key later, edit it in Vercel (Settings → Environment Variables) and redeploy.
+The chatbot's personality and the PAUM facts it may share are in `SYSTEM_PROMPT` in `api/chat.js`.
+Each visitor is limited to 20 messages per 10 minutes.
+
+On GitHub Pages there is no server, so the chat is hidden there. To show it on GitHub Pages too, set
+`CHATBOT.remoteEndpoint` in `js/site.js` to `https://<your-vercel-address>/api/chat`, then add
+`https://tolbertinnovation-debug.github.io` to an `ALLOWED_ORIGINS` variable on Vercel.
+
 ## Editing guide (for Steve Biko / PAUM media team)
 
 - **Navigation, phone number, email, footer:** `js/site.js` (top of file). Edit once, every page updates.
