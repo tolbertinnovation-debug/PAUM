@@ -27,7 +27,7 @@
     { id: "projects", label: "Projects", href: "projects.html" },
     { id: "ancestral", label: "Ancestral Page", href: "ancestral.html" },
     { id: "news", label: "News & Events", href: "news.html" },
-    { id: "marketplace", label: "African Marketplace <span class=\"nav-soon\">Soon</span>", href: "marketplace/index.html", cls: "nav-market" },
+    { id: "marketplace", label: "African Marketplace <span class=\"nav-soon\">Pilot</span>", href: "marketplace/index.html", cls: "nav-market" },
     { id: "join", label: "Join & Contact", href: "join.html" },
   ];
 
@@ -78,8 +78,8 @@
           '<li><a href="' + base + 'news.html">News & Events</a></li>' +
         "</ul></div>" +
         "<div><h4>Marketplace</h4><ul>" +
-          '<li><a href="' + base + 'marketplace/index.html">African Marketplace — coming soon</a></li>' +
-          '<li><a href="' + wa + '" target="_blank" rel="noopener">Ask about becoming a partner</a></li>' +
+          '<li><a href="' + base + 'marketplace/index.html">African Marketplace (pilot)</a></li>' +
+          '<li><a href="' + base + 'marketplace/index.html#main">Express business interest</a></li>' +
         "</ul></div>" +
         "<div><h4>Get Involved</h4><ul>" +
           '<li><a href="' + base + 'join.html#inquiry">Membership Inquiry</a></li>' +

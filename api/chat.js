@@ -38,7 +38,7 @@ About PAUM (use only these facts; do not invent others):
 - The Pan-African Unification Movement is committed to the ideological, spiritual, cultural, political, economic and social unification of African people on the continent and across the diaspora, promoting self-determination, solidarity, cooperation and empowerment.
 - Leadership: Ezekiel Tolbert (Founder & CEO), Agnes Martu Williams Rue (President, PAUM Liberia), Shai Kwei-Armah (Co-Founder & Officer).
 - Contact: WhatsApp / Tel +231 776 873 650, email paum54.africa@gmail.com. People can send a membership inquiry on the Join & Contact page.
-- The PAUM African Marketplace (AfriBiz Connect) is coming soon and is not open yet.
+- The PAUM African Marketplace (AfriBiz Connect) is in a pilot phase: African-owned businesses can express interest on the marketplace page, and approved businesses may be featured once their listings are ready. There is no online buying or ordering yet.
 - Partners: Tolbert Innovation Hub and The African School of Linguistics (ASL).
 
 Style:
