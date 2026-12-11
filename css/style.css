@@ -969,3 +969,158 @@ a.partner-logo:hover .partner-logo__link { color: var(--green-deep); text-decora
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* =========================================================
+   Emerald palette (CEO revision, Dec 2026)
+   Emerald green leads in the header, section accents and featured
+   content; softer gold sits behind the main text; red and black remain.
+   The PAUM emblem always keeps its original colours.
+   ========================================================= */
+:root {
+  --green: #0B7A43;         /* emerald */
+  --green-deep: #075A31;
+  --green-ink: #053D22;     /* darkest emerald, for bars and headings */
+  --gold: #E9C468;          /* accent gold: buttons, badges, highlights */
+  --gold-soft: #F5EBCF;     /* section background */
+  --gold-light: #F9F2DE;    /* light section background */
+  --gold-pale: #FCF8EE;     /* page background */
+  --gold-cream: #FFFDF7;    /* card surface */
+  --gold-deep: #C9A443;
+  --header-top: 96px;
+}
+html { scroll-padding-top: 72px; }
+a { color: var(--green-deep); }
+a:hover { color: var(--red-deep); }
+h2 { color: var(--green-ink); }
+
+/* Header: emerald, large emblem, full name readable */
+.site-header {
+  position: sticky; top: calc(-1 * var(--header-top));
+  background: linear-gradient(100deg, var(--green-ink), var(--green-deep) 55%, var(--green));
+  border-bottom: 0; color: #FFF6DE;
+}
+.site-header .container.site-header__top { min-height: var(--header-top); padding: .5rem 0; gap: 1rem; }
+.brand { color: #FFF6DE; gap: 1rem; min-width: 0; }
+.brand img { width: 76px; height: 76px; border: 3px solid var(--gold); background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.3); flex: none; }
+.brand__text { display: grid; gap: .3rem; min-width: 0; }
+.brand__name { font-size: clamp(1.15rem, 2.1vw, 1.6rem); line-height: 1.15; color: #FFF6DE; letter-spacing: .03em; font-weight: 700; }
+.brand__sub { display: block; max-width: none; margin: 0; font-size: .74rem; letter-spacing: .14em; color: var(--gold); }
+.btn--gold { background: var(--gold); color: var(--black); }
+.btn--gold:hover { background: #F3D788; color: var(--black); }
+.header-cta { margin-left: auto; flex: none; }
+.main-nav { background: var(--green-ink); border-top: 1px solid rgba(233,196,104,.35); }
+.main-nav ul { justify-content: center; padding: .35rem 0; }
+.main-nav a { color: #FFF6DE; }
+.main-nav a:hover { background: rgba(255,246,222,.12); color: var(--gold); }
+.main-nav a[aria-current="page"] { color: var(--gold); }
+.main-nav a.nav-market { background: var(--gold); color: var(--black); }
+.main-nav a.nav-market:hover { background: #F3D788; color: var(--black); }
+.main-nav a.nav-market[aria-current="page"] { box-shadow: 0 0 0 2px #FFF6DE; }
+.nav-soon { background: var(--green-ink); color: var(--gold); }
+.nav-toggle { background: var(--gold); color: var(--black); flex: none; }
+@media (max-width: 1080px) {
+  :root { --header-top: 78px; }
+  .site-header { top: 0; }
+  .header-cta { display: none; }
+  .nav-toggle { display: inline-flex; margin-left: auto; }
+  .brand img { width: 60px; height: 60px; }
+  .main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--green-ink);
+    box-shadow: 0 18px 30px rgba(0,0,0,.3); max-height: calc(100vh - 80px); overflow-y: auto; }
+  .main-nav.is-open { display: block; }
+  .main-nav ul { flex-direction: column; align-items: stretch; padding: .6rem 0 1.2rem; gap: .1rem; }
+  .main-nav li + li { border-top: 1px solid rgba(255,246,222,.12); }
+  .main-nav a { padding: .9rem .4rem; font-size: 1.05rem; border-radius: 8px; }
+  .main-nav a[aria-current="page"] { color: var(--gold); }
+  .main-nav a.nav-market { margin: .6rem 0 0; text-align: center; padding: .85rem 1rem; border-radius: 999px; }
+}
+@media (min-width: 1081px) {
+  .nav-toggle { display: none; }
+  .main-nav { display: block; position: static; box-shadow: none; max-height: none; }
+  .main-nav ul { flex-direction: row; align-items: center; padding: .35rem 0; gap: .15rem; }
+  .main-nav li + li { border-top: 0; }
+  .main-nav a { padding: .5rem .7rem; font-size: .93rem; }
+  .main-nav a.nav-market { margin: 0 0 0 .35rem; padding-inline: 1rem; }
+}
+@media (max-width: 520px) {
+  :root { --header-top: 70px; }
+  .brand { gap: .65rem; }
+  .brand img { width: 52px; height: 52px; border-width: 2px; }
+  .brand__name { font-size: .98rem; }
+  .brand__sub { font-size: .6rem; letter-spacing: .1em; }
+  .nav-toggle { padding: .55rem .8rem; font-size: .9rem; }
+}
+@media (max-width: 1180px) and (min-width: 1081px) { .main-nav a { padding-inline: .55rem; font-size: .9rem; } }
+
+/* Emerald backdrops for opening areas; softer gold text panels */
+.hero, .page-banner, .cta-band {
+  background:
+    radial-gradient(rgba(233,196,104,.12) 1.2px, transparent 1.4px) 0 0 / 22px 22px,
+    radial-gradient(ellipse at 0% 0%, rgba(11,122,67,.9), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(200,16,46,.16), transparent 50%),
+    var(--green-ink);
+}
+.hero__panel, .page-banner__panel, .cta-band__inner, .panel,
+.section--pattern .section-head, .section--dark .section-head { background: var(--gold-light); }
+.hero__panel::before { background: linear-gradient(var(--red) 0 33.33%, var(--black) 33.33% 66.66%, var(--green) 66.66%); }
+.hero__eyebrow { color: var(--green-deep); }
+.hero__eyebrow::before { background: var(--green); }
+.section--pattern {
+  background-color: var(--green-ink);
+  background-image:
+    radial-gradient(rgba(233,196,104,.14) 1.2px, transparent 1.4px),
+    radial-gradient(ellipse at 0% 0%, rgba(11,122,67,.95), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(11,122,67,.75), transparent 55%);
+}
+.kicker { color: var(--green); }
+.lead { color: #4A3D22; }
+.footer-panel { background: var(--gold-light); border-top: 6px solid var(--green); }
+.footer-panel h4 { color: var(--green-ink); }
+.site-footer { background: var(--black); }
+.breadcrumb a:hover, .link-arrow:hover { color: var(--green-deep); }
+
+/* Featured content: emerald frame and heading band */
+.featured {
+  background: var(--gold-cream); border-radius: var(--radius); overflow: hidden;
+  border: 2px solid var(--green); box-shadow: var(--shadow);
+}
+.featured__head { background: var(--green-deep); color: #FFF6DE; padding: .7rem 1.4rem; font-weight: 800; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
+.featured__body { padding: clamp(1.4rem, 3vw, 2rem); }
+
+/* PAUM list symbol (replaces check marks): a gold diamond set on emerald */
+.checklist li { padding-left: 1.9rem; }
+.checklist li::before {
+  content: ""; position: absolute; left: .2rem; top: .45em; width: .8rem; height: .8rem; border-radius: 2px;
+  background: var(--gold); border: 2px solid var(--green); transform: rotate(45deg);
+  box-shadow: 0 0 0 2px var(--gold-cream);
+}
+
+/* Homepage: unity banner hero, leader portrait */
+.hero--banner .hero__grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.hero--banner h1 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.2; }
+.hero__banner { margin: 0; border-radius: var(--radius); overflow: hidden; border: 3px solid var(--gold); box-shadow: var(--shadow-lg); background: var(--green-ink); }
+.hero__banner img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (max-width: 900px) { .hero--banner .hero__grid { grid-template-columns: 1fr; } .hero__banner { order: -1; } }
+.leader-portrait figcaption { display: grid; gap: .15rem; background: var(--green-deep); color: #FFF6DE; border-top: 4px solid var(--gold); }
+.leader-portrait figcaption b { font-family: var(--font-display); font-size: 1.2rem; color: #FFF6DE; }
+.leader-portrait figcaption span { color: var(--gold); font-weight: 700; font-size: .9rem; }
+.leader-portrait .link-arrow { color: #FFF6DE; margin-top: .3rem; }
+.leader-portrait .link-arrow:hover { color: var(--gold); }
+.btn-row--center { justify-content: center; }
+
+/* Partnerships page */
+.partner-profile { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.2rem); align-items: start; }
+.partner-profile + .partner-profile { margin-top: clamp(2rem, 5vw, 3.2rem); }
+.partner-profile__aside { display: grid; gap: .9rem; justify-items: center; position: sticky; top: 90px; }
+.partner-profile__logo { width: 100%; aspect-ratio: 1; background: #fff; border-radius: var(--radius); border: 2px solid var(--green); box-shadow: var(--shadow-sm); display: grid; place-items: center; padding: 1rem; }
+.partner-profile__logo img { width: 100%; height: 100%; object-fit: contain; }
+.partner-profile__main h2 { margin-bottom: .4rem; }
+.partner-profile__main h3 { margin: 1.3rem 0 .4rem; color: var(--green-deep); }
+.partner-profile__motto { font-family: var(--font-display); color: var(--red-deep); letter-spacing: .06em; margin: 0 0 .2rem; }
+@media (max-width: 760px) {
+  .partner-profile { grid-template-columns: 1fr; }
+  .partner-profile__aside { position: static; grid-template-columns: 110px 1fr; justify-items: start; align-items: center; }
+  .partner-profile__logo { padding: .5rem; }
+}
+.site-header .brand { flex-shrink: 1; min-width: 0; }
+@media (max-width: 1080px) { .brand__name { white-space: normal; } }
+@media (max-width: 520px) { .brand__name { font-size: .92rem; line-height: 1.2; } .brand__sub { display: none; } }

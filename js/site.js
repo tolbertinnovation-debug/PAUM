@@ -25,6 +25,7 @@
     { id: "about", label: "About PAUM", href: "about.html" },
     { id: "leadership", label: "Leadership", href: "leadership.html" },
     { id: "projects", label: "Projects", href: "projects.html" },
+    { id: "partnerships", label: "Partnerships", href: "partnerships.html" },
     { id: "ancestral", label: "Ancestral Page", href: "ancestral.html" },
     { id: "news", label: "News & Events", href: "news.html" },
     { id: "marketplace", label: "African Marketplace <span class=\"nav-soon\">Pilot</span>", href: "marketplace/index.html", cls: "nav-market" },
@@ -51,14 +52,18 @@
       '<span><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp / Tel: ' + CONTACT.phoneDisplay + "</a></span>" +
     "</div></div>" +
     '<div class="stripe stripe--thin" aria-hidden="true"></div>' +
-    '<header class="site-header"><div class="container">' +
-      '<a class="brand" href="' + base + 'index.html" aria-label="PAUM home">' +
-        '<img src="' + base + 'assets/img/logo.jpg" alt="PAUM logo" width="58" height="58">' +
-        '<span><span class="brand__name">PAUM</span><span class="brand__sub">Pan-African Unification Movement</span></span>' +
-      "</a>" +
-      '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle__bars" aria-hidden="true"></span>Menu</button>' +
-      '<nav class="main-nav" id="main-nav" aria-label="Main"><ul>' + navHTML() + "</ul></nav>" +
-    "</div></header>";
+    '<header class="site-header">' +
+      '<div class="container site-header__top">' +
+        '<a class="brand" href="' + base + 'index.html" aria-label="Pan-African Unification Movement (PAUM) home">' +
+          '<img src="' + base + 'assets/img/logo.jpg" alt="PAUM emblem" width="84" height="84">' +
+          '<span class="brand__text"><span class="brand__name">Pan-African Unification Movement</span>' +
+          '<span class="brand__sub">PAUM · Weheme Mesu — The Rebirth</span></span>' +
+        "</a>" +
+        '<a class="btn btn--gold header-cta" href="' + base + 'join.html#inquiry">Membership Inquiry</a>' +
+        '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle__bars" aria-hidden="true"></span>Menu</button>' +
+      "</div>" +
+      '<nav class="main-nav" id="main-nav" aria-label="Main"><div class="container"><ul>' + navHTML() + "</ul></div></nav>" +
+    "</header>";
 
   var year = new Date().getFullYear();
   var footer =
@@ -74,6 +79,7 @@
           '<li><a href="' + base + 'about.html">About PAUM</a></li>' +
           '<li><a href="' + base + 'leadership.html">Leadership</a></li>' +
           '<li><a href="' + base + 'projects.html">Projects</a></li>' +
+          '<li><a href="' + base + 'partnerships.html">Partnerships</a></li>' +
           '<li><a href="' + base + 'ancestral.html">Ancestral Page</a></li>' +
           '<li><a href="' + base + 'news.html">News & Events</a></li>' +
         "</ul></div>" +

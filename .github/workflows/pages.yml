@@ -28,7 +28,7 @@ jobs:
       - name: Prepare site files
         run: |
           mkdir -p _site
-          cp -r index.html about.html leadership.html projects.html ancestral.html news.html join.html assets css js marketplace _site/
+          cp -r index.html about.html leadership.html projects.html partnerships.html ancestral.html news.html join.html assets css js marketplace _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
