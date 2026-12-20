@@ -62,8 +62,11 @@
         '<a class="btn btn--gold header-cta" href="' + base + 'join.html#inquiry">Membership Inquiry</a>' +
         '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle__bars" aria-hidden="true"></span>Menu</button>' +
       "</div>" +
-      '<nav class="main-nav" id="main-nav" aria-label="Main"><div class="container"><ul>' + navHTML() + "</ul></div></nav>" +
-    "</header>";
+      '<nav class="main-nav" id="main-nav" aria-label="Main"><div class="container"><ul>' + navHTML() +
+        '<li class="nav-cta-mobile"><a href="' + base + 'join.html#inquiry">Membership Inquiry</a></li>' +
+      "</ul></div></nav>" +
+    "</header>" +
+    '<div class="nav-backdrop" hidden></div>';
 
   var year = new Date().getFullYear();
   var footer =
@@ -109,9 +112,13 @@
 
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("main-nav");
+  var backdrop = document.querySelector(".nav-backdrop");
   function setMenu(open) {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.lastChild.nodeValue = open ? "Close" : "Menu";
+    document.documentElement.classList.toggle("menu-open", open);
+    if (backdrop) backdrop.hidden = !open;
   }
   if (toggle && nav) {
     toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
@@ -119,12 +126,48 @@
       if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
     });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    if (backdrop) backdrop.addEventListener("click", function () { setMenu(false); });
+    // Leaving the phone layout (rotating, resizing) always closes the menu.
+    window.addEventListener("resize", function () { if (window.innerWidth > 1080 && nav.classList.contains("is-open")) setMenu(false); });
+  }
+
+  // Back-to-top button for long pages.
+  var toTop = document.createElement("button");
+  toTop.type = "button"; toTop.className = "to-top"; toTop.hidden = true;
+  toTop.setAttribute("aria-label", "Back to top");
+  toTop.innerHTML = '<span aria-hidden="true">↑</span>';
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    var skip = document.querySelector(".brand"); if (skip) skip.focus({ preventScroll: true });
+  });
+  body.appendChild(toTop);
+
+  // Gentle reveal of cards and panels as they scroll into view.
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var targets = document.querySelectorAll(
+      "main .card, main .pillar, main .person, main .featured, main .partner-profile, main .gallery figure, main .market-promo, main .section-head, main .timeline > *"
+    );
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    Array.prototype.forEach.call(targets, function (el) {
+      // Anything already on screen stays put; only content below the fold animates.
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("reveal"); io.observe(el);
+    });
   }
 
   // Soft shadow under the sticky header once the page scrolls.
   var siteHeader = document.querySelector(".site-header");
   if (siteHeader) {
-    var onScroll = function () { siteHeader.classList.toggle("is-scrolled", window.scrollY > 8); };
+    var onScroll = function () {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+      toTop.hidden = window.scrollY < 900;
+      body.classList.toggle("is-scrolled-far", window.scrollY > 300);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
