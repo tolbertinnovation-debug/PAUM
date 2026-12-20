@@ -28,7 +28,7 @@
     { id: "partnerships", label: "Partnerships", href: "partnerships.html" },
     { id: "ancestral", label: "Ancestral Page", href: "ancestral.html" },
     { id: "news", label: "News & Events", href: "news.html" },
-    { id: "marketplace", label: "African Marketplace <span class=\"nav-soon\">Pilot</span>", href: "marketplace/index.html", cls: "nav-market" },
+    { id: "marketplace", label: "African Marketplace <span class=\"nav-soon\" data-when=\"pilot\">Pilot</span><span class=\"nav-soon nav-soon--open\" data-when=\"open\">Shop</span>", href: "marketplace/index.html", cls: "nav-market" },
     { id: "join", label: "Join & Contact", href: "join.html" },
   ];
 
@@ -87,8 +87,11 @@
           '<li><a href="' + base + 'news.html">News & Events</a></li>' +
         "</ul></div>" +
         "<div><h4>Marketplace</h4><ul>" +
-          '<li><a href="' + base + 'marketplace/index.html">African Marketplace (pilot)</a></li>' +
-          '<li><a href="' + base + 'marketplace/index.html#main">Express business interest</a></li>' +
+          '<li data-when="pilot"><a href="' + base + 'marketplace/index.html">African Marketplace (pilot)</a></li>' +
+          '<li data-when="pilot"><a href="' + base + 'marketplace/index.html#main">Express business interest</a></li>' +
+          '<li data-when="open"><a href="' + base + 'marketplace/index.html#shop">Shop the African Marketplace</a></li>' +
+          '<li data-when="open"><a href="' + base + 'marketplace/index.html#track">Track an order</a></li>' +
+          '<li data-when="open"><a href="' + base + 'marketplace/index.html#become-partner">Sell with PAUM</a></li>' +
         "</ul></div>" +
         "<div><h4>Get Involved</h4><ul>" +
           '<li><a href="' + base + 'join.html#inquiry">Membership Inquiry</a></li>' +
@@ -130,6 +133,19 @@
     // Leaving the phone layout (rotating, resizing) always closes the menu.
     window.addEventListener("resize", function () { if (window.innerWidth > 1080 && nav.classList.contains("is-open")) setMenu(false); });
   }
+
+  // Marketplace wording follows the store's real state (set in the Store Manager): "Pilot" until it opens.
+  (function () {
+    if (/github\.io$/.test(location.hostname) || location.protocol === "file:") return;
+    var KEY = "paum-store-open";
+    var apply = function (open) { document.documentElement.classList.toggle("store-open", !!open); };
+    try { apply(sessionStorage.getItem(KEY) === "1"); } catch (e) {}
+    fetch("/api/store?action=status").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      apply(d.open);
+      try { sessionStorage.setItem(KEY, d.open ? "1" : "0"); } catch (e) {}
+    }).catch(function () {});
+  })();
 
   // Back-to-top button for long pages.
   var toTop = document.createElement("button");
