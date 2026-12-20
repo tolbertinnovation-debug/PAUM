@@ -43,7 +43,7 @@
   api("me").then(function (m) {
     if (!m.configured.password || !m.configured.store) {
       $("setup-list").innerHTML =
-        '<li class="' + (m.configured.store ? "ok" : "") + '"><b>Store database</b> — in Vercel: Storage → Upstash for Redis → Create, then connect it to the “paum” project.</li>' +
+        '<li class="' + (m.configured.store ? "ok" : "") + '"><b>Store database</b> — in Vercel: Storage → Create Database → Redis (or Upstash for Redis), then connect it to the “paum” project and redeploy.</li>' +
         '<li class="' + (m.configured.password ? "ok" : "") + '"><b>Admin password</b> — in Vercel: Settings → Environment Variables → add <code>ADMIN_PASSWORD</code>.</li>' +
         '<li class="' + (m.configured.ai ? "ok" : "") + '"><b>Grandpa AI key</b> (for the assistant) — <code>GRANDPA_AI_API_KEY</code>, already used by the chatbot.</li>' +
         (!m.configured.store ? '<li class="info"><b>Database settings this deployment can see:</b> ' +
