@@ -12,6 +12,7 @@
 //                        e.g. https://tolbertinnovation-debug.github.io
 "use strict";
 
+const S = require("./_lib/store");
 const DEFAULT_URL = "https://libgrandpaai.com/v1/chat/completions";
 const MAX_MESSAGES = 12;        // conversation turns sent upstream
 const MAX_CHARS = 1200;         // per visitor message
@@ -38,12 +39,58 @@ About PAUM (use only these facts; do not invent others):
 - The Pan-African Unification Movement is committed to the ideological, spiritual, cultural, political, economic and social unification of African people on the continent and across the diaspora, promoting self-determination, solidarity, cooperation and empowerment.
 - Leadership: Ezekiel Tolbert (Founder & CEO), Agnes Martu Williams Rue (President, PAUM Liberia), Shai Kwei-Armah (Co-Founder & Officer).
 - Contact: WhatsApp / Tel +231 776 873 650, email paum54.africa@gmail.com. People can send a membership inquiry on the Join & Contact page.
-- The PAUM African Marketplace (AfriBiz Connect) is in a pilot phase: African-owned businesses can express interest on the marketplace page, and approved businesses may be featured once their listings are ready. There is no online buying or ordering yet.
+- {{MARKETPLACE}}
 - Partners: Tolbert Innovation Hub and The African School of Linguistics (ASL).
 
 Style:
 - Keep answers short: usually 2–5 sentences, unless the visitor asks for more. Plain text, no markdown headings.
 - End with a gentle question or a word of encouragement when it fits.`;
+
+const MARKET_PILOT = "The PAUM African Marketplace (AfriBiz Connect) is in a pilot phase: African-owned businesses can express interest on the marketplace page, and approved businesses may be featured once their listings are ready. There is no online buying or ordering yet.";
+const MARKET_OPEN = "The PAUM African Marketplace (AfriBiz Connect) is open: visitors can buy African-made products on the Marketplace page of this website, where you can also help them choose products, place an order and send their payment.";
+
+// Extra instructions for the marketplace page: products, ordering and payments.
+function storeMessages(settings, products) {
+  const money = (n) => S.money(n, settings.currency);
+  const pay = (settings.paymentMethods || []).filter((m) => m.name)
+    .map((m) => "- " + m.name + (m.details ? ": " + m.details : "")).join("\n") || "- Payment details are shared by PAUM on WhatsApp after the order.";
+  const rules = `You are now also the shopping guide of the PAUM African Marketplace (PAUM AfriBiz Connect), on its store page. Keep your warm elder voice, but be practical and brief when people shop.
+
+You can:
+1. Answer questions about the products listed below and the businesses that make them. Use only the facts given; if something is not stated (size, material, delivery date), say you are not sure and suggest asking PAUM on WhatsApp (+${settings.whatsapp}).
+2. Help a visitor place an order. When they have chosen products and quantities, repeat the items and the total, then add this block at the very end of your answer (product ids from the list only):
+\`\`\`order
+{"items":[{"id":"p_ABCDEFGH","qty":1}]}
+\`\`\`
+The website then shows an order form where the visitor types their name, phone and delivery address and presses Place order. Do not ask for their name, phone or address in the chat yourself. An order is placed only when they press the button.
+3. Check an order: when a visitor gives an order number (it looks like PAUM-XXXXX), add this block at the end:
+\`\`\`status
+{"order":"PAUM-XXXXX"}
+\`\`\`
+The website then asks for the phone number on the order and shows its status.
+4. Record a payment: when a visitor says they have paid and gives an order number and the transaction ID or reference from their payment message, add this block at the end:
+\`\`\`payment
+{"order":"PAUM-XXXXX","method":"Orange Money","reference":"the reference they gave"}
+\`\`\`
+The website asks for their phone number to confirm. Whenever the visitor has given both an order number and a reference, always add this block in that same answer, even if they also ask whether the payment is confirmed (explain that staff will check it). If the reference or order number is missing, ask for it first.
+
+Payment rules (always follow):
+- Customers pay with one of these methods, after placing an order, using the order number as the payment reference:
+${pay}
+- PAUM staff check every payment by hand. Never say a payment is confirmed, received or successful. Say it will be checked, and that the visitor can ask you for the order status any time.
+- Never ask for PINs, passwords, card numbers or bank logins, and tell visitors never to share them.
+- Delivery: ${settings.delivery || "confirmed by PAUM on WhatsApp after ordering."}
+- Prices are in ${settings.currency === "LRD" ? "Liberian dollars (L$)" : "US dollars ($)"}. Never offer discounts or change prices. Sold-out products cannot be ordered.
+- Only one block per answer, and only when it is needed.`;
+  const list = products.map((p) => ({
+    id: p.id, name: p.name, price: money(p.price), category: p.category,
+    available: p.stock === null || p.stock === undefined ? "yes" : p.stock > 0 ? p.stock + " left" : "sold out",
+    by: [p.business, p.country].filter(Boolean).join(", ") || undefined,
+    about: (p.description || "").slice(0, 160) || undefined,
+  }));
+  return [{ role: "system", content: rules + (settings.notice ? "\n\nStore notice: " + settings.notice : "") }]
+    .concat(list.length ? S.jsonChunks("Products for sale", list, 12000) : [{ role: "system", content: "There are no products for sale yet." }]);
+}
 
 function allowedOrigin(origin) {
   if (!origin) return "";
@@ -116,9 +163,27 @@ module.exports = async function handler(req, res) {
   const messages = cleanMessages(body && body.messages);
   if (!messages) return res.status(400).json({ error: "Please send a message." });
 
-  const payload = { messages: [{ role: "system", content: SYSTEM_PROMPT }].concat(messages), max_tokens: 1500, temperature: 0.7 };
+  // The marketplace facts follow the store's real state when the store database is connected.
+  let system = [{ role: "system", content: SYSTEM_PROMPT.replace("{{MARKETPLACE}}", MARKET_PILOT) }];
+  let persona = "culture";
+  if (S.storeReady()) {
+    try {
+      const settings = await S.getSettings();
+      const preview = !settings.open && body.mode === "store" && S.isAdmin(req); // admin trying the closed store
+      if (settings.open || preview) {
+        system = [{ role: "system", content: SYSTEM_PROMPT.replace("{{MARKETPLACE}}", MARKET_OPEN) }];
+        if (body.mode === "store") {
+          const products = (await S.allProducts()).filter((p) => p.active);
+          system = system.concat(storeMessages(settings, products));
+          persona = "business";
+        }
+      }
+    } catch (e) { console.error("Store data unavailable for chat", e && e.message); }
+  }
+  const convo = S.fitHistory(messages, S.REQ_MAX - S.msgChars(system));
+  const payload = { messages: system.concat(convo), max_tokens: 1500, temperature: persona === "business" ? 0.4 : 0.7 };
   payload.model = (process.env.GRANDPA_AI_MODEL || process.env.GRANDPA_MODEL || "grandpa-ai").trim();
-  payload.grandpa = { persona: "culture" };
+  payload.grandpa = { persona };
   const fail = (status, detail) => res.status(status).json({
     error: "The Ancestors could not be reached just now. Please try again shortly. (" + detail + ")",
   });

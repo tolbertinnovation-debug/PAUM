@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Manager — PAUM African Marketplace</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=21">
+  <link rel="stylesheet" href="admin.css?v=21">
+</head>
+<body class="adm">
+  <header class="adm-top">
+    <div class="adm-wrap adm-top__in">
+      <a class="adm-brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="" width="44" height="44"><span><b>Store Manager</b><small>PAUM African Marketplace</small></span></a>
+      <div class="adm-top__actions" id="top-actions" hidden>
+        <label class="switch" title="Open or close the store to the public">
+          <input type="checkbox" id="open-switch"><span class="switch__track" aria-hidden="true"></span>
+          <span id="open-label">Store closed</span>
+        </label>
+        <a class="btn btn--gold btn--sm" href="../marketplace/" target="_blank" rel="noopener">View store ↗</a>
+        <button class="btn btn--outline btn--sm adm-signout" type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+    <div class="stripe stripe--thin" aria-hidden="true"></div>
+  </header>
+
+  <main class="adm-wrap" id="main">
+    <!-- Not set up yet -->
+    <section class="adm-card adm-narrow" id="setup" hidden>
+      <h1>Set up the store</h1>
+      <p>The store manager needs a few settings in Vercel before it can be used:</p>
+      <ul class="adm-checks" id="setup-list"></ul>
+      <p class="small">The steps are in the website's README, under “African Marketplace store”. After changing settings in Vercel, redeploy and reload this page.</p>
+    </section>
+
+    <!-- Sign in -->
+    <section class="adm-card adm-narrow" id="login" hidden>
+      <h1>Sign in</h1>
+      <form class="form" id="login-form">
+        <div><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn--green" type="submit">Sign in</button>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <div id="app" hidden>
+      <nav class="adm-tabs" role="tablist" aria-label="Store manager sections">
+        <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+        <button role="tab" data-tab="products">Products</button>
+        <button role="tab" data-tab="orders">Orders <span class="adm-badge" id="orders-badge" hidden></span></button>
+        <button role="tab" data-tab="assistant">✨ Assistant</button>
+        <button role="tab" data-tab="settings">Settings</button>
+      </nav>
+
+      <section class="adm-panel" data-panel="overview">
+        <div class="adm-stats" id="stats"></div>
+        <div class="adm-grid2">
+          <div class="adm-card">
+            <h2>Needs your attention</h2>
+            <div id="attention"></div>
+          </div>
+          <div class="adm-card">
+            <h2>Recent activity</h2>
+            <ul class="adm-log" id="activity"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="adm-panel" data-panel="products" hidden>
+        <div class="adm-bar">
+          <button class="btn btn--green" type="button" id="add-product">+ Add product</button>
+          <input type="search" id="product-search" placeholder="Search products" aria-label="Search products">
+        </div>
+        <div id="product-list" class="adm-list"></div>
+      </section>
+
+      <section class="adm-panel" data-panel="orders" hidden>
+        <div class="adm-bar">
+          <div class="adm-filters" id="order-filters" role="group" aria-label="Filter orders"></div>
+          <input type="search" id="order-search" placeholder="Search name, phone or order number" aria-label="Search orders">
+        </div>
+        <div id="order-list" class="adm-list"></div>
+      </section>
+
+      <section class="adm-panel" data-panel="assistant" hidden>
+        <div class="adm-card adm-chat">
+          <div class="adm-chat__head">
+            <img src="../assets/img/grandpa-rakhuten.jpg" alt="" width="44" height="44">
+            <div><b>Store assistant</b><small>Powered by Grandpa AI · nothing changes until you press Apply</small></div>
+            <button class="btn btn--outline btn--sm" type="button" id="chat-clear">New chat</button>
+          </div>
+          <div class="adm-chat__log" id="chat-log" aria-live="polite"></div>
+          <div class="adm-chat__starters" id="chat-starters"></div>
+          <div class="adm-chat__attach" id="chat-attach" hidden></div>
+          <form class="adm-chat__form" id="chat-form">
+            <label class="adm-iconbtn" title="Attach a product photo">📷<input type="file" accept="image/*" id="chat-photo" hidden multiple></label>
+            <label class="sr-only" for="chat-input">Message</label>
+            <textarea id="chat-input" rows="2" placeholder="For example: Add a kente stole, $45, 5 in stock, write a nice description" required></textarea>
+            <button class="btn btn--green" type="submit" id="chat-send">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="adm-panel" data-panel="settings" hidden>
+        <form class="adm-card form" id="settings-form">
+          <h2>Store settings</h2>
+          <label class="switch switch--big"><input type="checkbox" name="open"><span class="switch__track" aria-hidden="true"></span>
+            <span><b>Store open to the public</b><br><span class="small muted">When closed, visitors see the pilot page. You can still preview the store while signed in, and test orders you place are marked “Test”.</span></span></label>
+          <div class="form-row">
+            <div><label for="s-currency">Currency</label><select id="s-currency" name="currency"><option value="USD">US dollars ($)</option><option value="LRD">Liberian dollars (L$)</option></select></div>
+            <div><label for="s-wa">WhatsApp number for orders</label><input id="s-wa" name="whatsapp" inputmode="tel" placeholder="231776873650"></div>
+          </div>
+          <div><label for="s-notice">Notice shown above the products (optional)</label><input id="s-notice" name="notice" maxlength="300" placeholder="e.g. Free delivery in Monrovia this month"></div>
+          <div><label for="s-delivery">Delivery information</label><textarea id="s-delivery" name="delivery" maxlength="600" style="min-height:80px"></textarea></div>
+          <div>
+            <label>Payment methods shown to customers</label>
+            <p class="small muted mb-0">Write exactly what customers should do, e.g. “Send to 0777 123 456 (Name on account), reference: your order number”.</p>
+            <div id="pay-rows" class="adm-payrows"></div>
+            <div class="btn-row">
+              <button class="btn btn--outline btn--sm" type="button" data-add-pay="Orange Money">+ Orange Money</button>
+              <button class="btn btn--outline btn--sm" type="button" data-add-pay="MTN Mobile Money">+ MTN Mobile Money</button>
+              <button class="btn btn--outline btn--sm" type="button" data-add-pay="Bank transfer">+ Bank transfer</button>
+              <button class="btn btn--outline btn--sm" type="button" data-add-pay="">+ Other</button>
+            </div>
+          </div>
+          <button class="btn btn--green" type="submit">Save settings</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Product editor -->
+  <div class="pd" id="editor" hidden>
+    <div class="pd__backdrop" data-close-editor></div>
+    <form class="adm-editor form" id="product-form" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="adm-editor__head"><h2 id="editor-title">Add product</h2><button class="pd__close" type="button" data-close-editor aria-label="Close">×</button></div>
+      <div>
+        <label>Photos <span class="muted small">(the first is the main photo; up to 6)</span></label>
+        <div class="adm-photos" id="photos"></div>
+      </div>
+      <div><label for="e-name">Product name</label><input id="e-name" name="name" required maxlength="120"></div>
+      <div class="form-row">
+        <div><label for="e-price">Price</label><input id="e-price" name="price" inputmode="decimal" required placeholder="25.00"></div>
+        <div><label for="e-stock">Stock <span class="muted small">(blank = unlimited)</span></label><input id="e-stock" name="stock" inputmode="numeric" placeholder="e.g. 10"></div>
+      </div>
+      <div class="form-row">
+        <div><label for="e-cat">Category</label><select id="e-cat" name="category"></select></div>
+        <div><label for="e-country">Country</label><input id="e-country" name="country" maxlength="60" placeholder="e.g. Liberia"></div>
+      </div>
+      <div><label for="e-business">Business / maker</label><input id="e-business" name="business" maxlength="120"></div>
+      <div>
+        <div class="adm-labelrow"><label for="e-desc">Description</label><button class="btn btn--outline btn--sm" type="button" id="write-desc">✨ Write with AI</button></div>
+        <textarea id="e-desc" name="description" maxlength="2000" style="min-height:110px"></textarea>
+      </div>
+      <div class="adm-checkrow">
+        <label class="checkbox"><input type="checkbox" name="active" checked> Visible in the store</label>
+        <label class="checkbox"><input type="checkbox" name="featured"> Featured (shown first)</label>
+      </div>
+      <p class="form-error" id="editor-error" role="alert" hidden></p>
+      <div class="btn-row"><button class="btn btn--green" type="submit">Save product</button><button class="btn btn--outline" type="button" data-close-editor>Cancel</button></div>
+    </form>
+  </div>
+
+  <div class="adm-toast" id="toast" role="status" hidden></div>
+  <script src="admin.js?v=21"></script>
+</body>
+</html>

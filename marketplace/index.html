@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PAUM African Marketplace — Pilot Phase</title>
+  <title>PAUM African Marketplace — AfriBiz Connect</title>
   <meta name="description" content="PAUM AfriBiz Connect: African businesses are invited to express interest in the PAUM African Marketplace pilot.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20">
+  <link rel="stylesheet" href="../css/style.css?v=21">
 </head>
 <body data-page="marketplace" data-base="../">
   <div id="site-header"></div>
 
   <main id="main">
-    <section class="section section--pattern mk-locked">
+    <section class="section section--pattern mk-locked" id="mk-pilot">
       <div class="container">
         <div class="mk-locked__card">
           <div class="mk-locked__logos">
@@ -45,9 +45,182 @@
         </div>
       </div>
     </section>
+
+    <!-- The live store. store.js shows it (and hides the pilot section) when the store is open in /admin. -->
+    <div id="mk-store" hidden>
+      <div class="mk-preview" id="mk-preview" hidden>
+        <div class="container"><b>Preview.</b> The store is closed to the public. Only you (signed in to the admin) can see this. <a href="../admin/">Open the admin</a></div>
+      </div>
+      <section class="mk-hero">
+        <div class="container mk-hero__grid">
+          <div class="mk-hero__panel">
+            <img class="mk-hero__logo" src="../assets/img/paum-digital-marketplace-logo.jpg" alt="PAUM Digital Marketplace logo" width="480" height="480">
+            <span class="kicker">PAUM AfriBiz Connect</span>
+            <h1>The African Marketplace</h1>
+            <p class="lead">African-made products from businesses across Africa and the diaspora. Buy African. Build African.</p>
+            <div class="btn-row">
+              <a class="btn btn--green" href="#shop">Shop products</a>
+              <button class="btn btn--black" type="button" data-ask-guide>Ask Grandpa Rakhuten</button>
+              <button class="cart-btn" type="button" data-open-cart>🛒 Cart <span class="cart-count" data-cart-count>0</span></button>
+            </div>
+          </div>
+          <div class="mk-hero__side">
+            <div><span class="i" aria-hidden="true">🛍️</span><span><b>Choose your products</b><br><span class="small">Add them to your cart, or ask our guide for help.</span></span></div>
+            <div><span class="i" aria-hidden="true">📝</span><span><b>Place your order</b><br><span class="small">You get an order number right away.</span></span></div>
+            <div><span class="i" aria-hidden="true">📱</span><span><b>Pay by mobile money</b><br><span class="small">Then send us the transaction ID.</span></span></div>
+            <div><span class="i" aria-hidden="true">✅</span><span><b>We confirm and deliver</b><br><span class="small"><a href="#track">Track your order</a> any time.</span></span></div>
+          </div>
+        </div>
+      </section>
+      <div class="stripe" aria-hidden="true"></div>
+
+      <section class="section section--light" id="shop">
+        <div class="container">
+          <p class="notice" id="mk-notice" hidden></p>
+          <div class="section-head" style="margin-bottom:1.2rem">
+            <span class="kicker">Shop by Category</span>
+            <h2>Products</h2>
+          </div>
+          <div class="cat-strip" id="cat-chips" role="group" aria-label="Product categories"></div>
+          <div class="toolbar mt-1">
+            <div><label for="f-search">Search</label><input id="f-search" type="search" placeholder="Search products or businesses"></div>
+            <div><label for="f-sort">Sort by</label>
+              <select id="f-sort">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </div>
+            <div><b id="result-count" aria-live="polite"></b></div>
+          </div>
+          <div class="products" id="products"></div>
+        </div>
+      </section>
+
+      <section class="section section--gold" id="track">
+        <div class="container split">
+          <div>
+            <span class="kicker">Your Orders</span>
+            <h2>Track an Order or Send a Payment</h2>
+            <p>Enter your order number and the phone number you ordered with. You can see the status, the payment instructions, and send us your transaction ID after paying.</p>
+            <div id="my-orders"></div>
+          </div>
+          <div class="card card--light">
+            <form class="form" id="track-form">
+              <div class="form-row">
+                <div><label for="t-order">Order number</label><input id="t-order" name="order" placeholder="PAUM-XXXXX" required autocomplete="off" style="text-transform:uppercase"></div>
+                <div><label for="t-phone">Phone number</label><input id="t-phone" name="phone" type="tel" required autocomplete="tel"></div>
+              </div>
+              <button class="btn btn--green" type="submit">Check order</button>
+            </form>
+            <div id="track-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--light" id="policies">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Customer Information</span>
+            <h2>Ordering, Payment &amp; Delivery</h2>
+          </div>
+          <div class="policy">
+            <details open>
+              <summary>How to order</summary>
+              <div><ol>
+                <li>Add products to your cart (or ask Grandpa Rakhuten to help you choose).</li>
+                <li>Open the cart, enter your name, phone and delivery address, and press <b>Place order</b>. You receive an order number.</li>
+                <li>Pay with one of the methods shown, using your order number as the reference.</li>
+                <li>Send us the transaction ID from your payment message. PAUM checks it and confirms your order.</li>
+              </ol></div>
+            </details>
+            <details>
+              <summary>Payment</summary>
+              <div><div id="pay-methods"></div><p class="mb-0">Every payment is checked by PAUM staff. Never share your PIN or password with anyone, including PAUM.</p></div>
+            </details>
+            <details>
+              <summary>Delivery</summary>
+              <div><p class="mb-0" id="delivery-text"></p></div>
+            </details>
+            <details>
+              <summary>Returns &amp; questions</summary>
+              <div><p class="mb-0">If an item arrives damaged or is not as described, contact PAUM on WhatsApp within 7 days of delivery with photos of the item. Food and personal-care products cannot be returned once opened. WhatsApp / Tel: <a href="https://wa.me/231776873650" target="_blank" rel="noopener">+231 776 873 650</a></p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--pattern" id="become-partner">
+        <div class="container">
+          <div class="mk-locked__card">
+            <span class="kicker">Sell With PAUM AfriBiz Connect</span>
+            <h2>Are You an African-Owned Business?</h2>
+            <p>Businesses are listed after review and approval by PAUM leadership. Tell us about yours.</p>
+            <form class="form mk-interest" data-wa-form="African Marketplace — Seller Application">
+              <div class="form-row">
+                <div><label for="sa-business">Business name</label><input id="sa-business" name="Business" required></div>
+                <div><label for="sa-country">Country</label><input id="sa-country" name="Country" required></div>
+              </div>
+              <div class="form-row">
+                <div><label for="sa-name">Your name</label><input id="sa-name" name="Contact person" required></div>
+                <div><label for="sa-products">What you make or sell</label><input id="sa-products" name="Products or services" required></div>
+              </div>
+              <div class="btn-row mk-locked__actions"><button class="btn btn--green" type="submit">Apply via WhatsApp</button></div>
+              <p class="notice" data-done hidden><strong>Thank you.</strong> Press send in WhatsApp to deliver your application.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
+  <!-- Product details -->
+  <div class="pd" id="pd" hidden>
+    <div class="pd__backdrop" data-close-pd></div>
+    <article class="pd__panel" role="dialog" aria-modal="true" aria-labelledby="pd-title">
+      <button class="pd__close" type="button" data-close-pd aria-label="Close">×</button>
+      <div class="pd__media"><img id="pd-img" alt=""><div class="pd__thumbs" id="pd-thumbs"></div></div>
+      <div class="pd__body">
+        <span class="kicker" id="pd-cat"></span>
+        <h2 id="pd-title"></h2>
+        <p class="pd__by" id="pd-by"></p>
+        <p class="price" id="pd-price"></p>
+        <p id="pd-desc"></p>
+        <p class="small" id="pd-stock"></p>
+        <div class="btn-row">
+          <div class="qty qty--lg"><button type="button" data-pd-dec aria-label="Fewer">−</button><span id="pd-qty">1</span><button type="button" data-pd-inc aria-label="More">+</button></div>
+          <button class="btn btn--green" type="button" id="pd-add">Add to cart</button>
+        </div>
+        <button class="btn btn--outline btn--sm mt-1" type="button" id="pd-ask">Ask Grandpa Rakhuten about this product</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Cart and checkout -->
+  <aside class="drawer" id="cart" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer__head"><h2 id="cart-title">Your Cart</h2><button class="drawer__close" type="button">Close ✕</button></div>
+    <div class="drawer__body" id="cart-lines"></div>
+    <div class="drawer__foot" id="cart-foot">
+      <div class="cart-total"><span>Total</span><span id="cart-total">$0.00</span></div>
+      <form class="form" id="checkout">
+        <div class="form-row">
+          <div><label for="c-name">Your name</label><input id="c-name" name="name" required autocomplete="name" maxlength="80"></div>
+          <div><label for="c-phone">Phone / WhatsApp</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel" maxlength="30"></div>
+        </div>
+        <div><label for="c-addr">Delivery address or pickup place</label><textarea id="c-addr" name="address" required maxlength="300" style="min-height:64px"></textarea></div>
+        <div><label for="c-notes">Note (optional)</label><input id="c-notes" name="note" maxlength="500"></div>
+        <button class="btn btn--green" type="submit">Place order</button>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <small>You pay after ordering, by the methods shown next. Delivery is confirmed with you.</small>
+      </form>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <button class="cart-btn cart-btn--float" type="button" data-open-cart aria-label="Open cart" hidden>🛒 <span class="cart-count" data-cart-count>0</span></button>
+
   <div id="site-footer"></div>
-  <script src="../js/site.js?v=20"></script>
+  <script src="../js/site.js?v=21"></script>
+  <script src="store.js?v=21"></script>
 </body>
 </html>
