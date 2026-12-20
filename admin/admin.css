@@ -32,6 +32,7 @@ body.adm { background: var(--gold-pale); min-height: 100vh; }
 .adm-checks li { padding: .7rem .9rem .7rem 2.4rem; position: relative; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
 .adm-checks li::before { content: "✗"; position: absolute; left: .9rem; color: var(--red); font-weight: 800; }
 .adm-checks li.ok::before { content: "✓"; color: var(--green); }
+.adm-checks li.info::before { content: "ℹ"; color: var(--green-deep); }
 
 /* Tabs */
 .adm-tabs { display: flex; gap: .3rem; overflow-x: auto; border-bottom: 2px solid var(--line); margin-bottom: 1.4rem; scrollbar-width: none; }

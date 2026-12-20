@@ -51,10 +51,25 @@ const DEFAULT_SETTINGS = {
 };
 
 /* ---------------- Redis (Upstash REST) ---------------- */
+// Vercel may add a custom prefix to the database variables (e.g. STORAGE_KV_REST_API_URL), so accept any
+// variable ending in KV_REST_API_URL / REDIS_REST_URL together with its matching token.
 function redisConfig() {
-  const url = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/+$/, "");
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-  return url && token ? { url, token } : null;
+  const env = process.env;
+  const pairs = [["KV_REST_API_URL", "KV_REST_API_TOKEN"], ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"], ["REDIS_REST_URL", "REDIS_REST_TOKEN"]];
+  for (const [u, t] of pairs) if (env[u] && env[t]) return { url: env[u].replace(/\/+$/, ""), token: env[t] };
+  for (const name of Object.keys(env)) {
+    for (const [u, t] of pairs) {
+      if (name.endsWith(u) && env[name]) {
+        const token = env[name.slice(0, -u.length) + t];
+        if (token && /^https:\/\//.test(env[name])) return { url: env[name].replace(/\/+$/, ""), token };
+      }
+    }
+  }
+  return null;
+}
+// Names (never values) of database-like variables, to help diagnose setup.
+function storeVarNames() {
+  return Object.keys(process.env).filter((n) => /KV_|REDIS|UPSTASH/i.test(n)).sort();
 }
 function storeReady() { return !!redisConfig(); }
 
@@ -204,7 +219,7 @@ const SESSION_DAYS = 7;
 function sessionSecret() {
   const pw = process.env.ADMIN_PASSWORD || "";
   return crypto.createHash("sha256")
-    .update((process.env.ADMIN_SESSION_SECRET || "") + "|" + pw + "|" + (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || ""))
+    .update((process.env.ADMIN_SESSION_SECRET || "") + "|" + pw + "|" + ((redisConfig() || {}).token || ""))
     .digest();
 }
 function sign(payload) { return crypto.createHmac("sha256", sessionSecret()).update(payload).digest("base64url"); }
@@ -328,7 +343,7 @@ function sendError(res, e) {
 
 module.exports = {
   K, CATEGORIES, CATEGORY_IDS, ORDER_STATUSES, STATUS_LABELS, DEFAULT_SETTINGS,
-  redis, storeReady, parse, getSettings, saveSettings, allProducts, getProduct, putProduct,
+  redis, storeReady, storeVarNames, parse, getSettings, saveSettings, allProducts, getProduct, putProduct,
   allOrders, getOrder, putOrder, logActivity, limited,
   httpError, newId, str, digits, round2, money, clientIp, query, readBody, samePhone,
   cleanProduct, publicProduct, publicSettings, publicOrder,
