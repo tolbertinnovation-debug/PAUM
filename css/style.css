@@ -1295,3 +1295,46 @@ html.store-open p[data-when="open"], html.store-open li[data-when="open"] { disp
 html.store-open div[data-when="open"] { display: flex !important; }
 html.store-open span[data-when="open"] { display: inline-block !important; }
 .nav-soon--open { background: var(--green); color: #fff; }
+
+/* =========================================================
+   UX refinements, round 2
+   ========================================================= */
+/* Jump links land below the sticky header */
+html { scroll-padding-top: 92px; }
+@media (max-width: 1080px) { html { scroll-padding-top: 96px; } }
+
+/* "On this page" shortcuts in page banners */
+.on-page { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.on-page__label { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin-right: .2rem; }
+.on-page a { font-size: .86rem; font-weight: 700; text-decoration: none; color: var(--green-ink); background: #fff; border: 1px solid rgba(11, 122, 67, .35); border-radius: 999px; padding: .4rem .85rem; min-height: 36px; display: inline-flex; align-items: center; transition: background .15s ease, color .15s ease; }
+.on-page a:hover { background: var(--green); color: #fff; border-color: var(--green); }
+.ancestral-hero__panel .on-page { justify-content: center; }
+@media (max-width: 560px) {
+  .on-page { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -.2rem; padding-bottom: .2rem; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+  .on-page::-webkit-scrollbar { display: none; }
+  .on-page a { flex: none; }
+  .on-page__label { flex: none; }
+}
+
+/* Photos that open in the viewer */
+.zoomable { cursor: zoom-in; }
+a.zoomable, img.zoomable { position: relative; }
+img.zoomable:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Photo viewer */
+.viewer { position: fixed; inset: 0; z-index: 80; background: rgba(6, 10, 8, .97); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem; padding: 3.5rem .75rem 1rem; }
+.viewer[hidden] { display: none; }
+.viewer__fig { margin: 0; display: grid; justify-items: center; gap: .7rem; max-height: 100%; min-width: 0; }
+.viewer__fig img { max-width: 100%; max-height: calc(100dvh - 10rem); width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #111; }
+.viewer .viewer__fig figcaption { background: none; border: 0; padding: 0; box-shadow: none; color: #FFF6DE; text-align: center; max-width: 60ch; font-size: .98rem; line-height: 1.5; }
+.viewer__count { color: var(--gold); font-size: .8rem; font-weight: 800; letter-spacing: .1em; }
+.viewer__close { position: absolute; top: .7rem; right: .7rem; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold); background: var(--green-ink); color: var(--gold); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.viewer__nav { width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(233,196,104,.7); background: rgba(5,61,34,.8); color: var(--gold); font-size: 2rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 4px; }
+.viewer__nav:hover, .viewer__close:hover { background: var(--green); }
+.viewer__nav[hidden] { visibility: hidden; display: grid !important; }
+@media (max-width: 640px) {
+  .viewer { grid-template-columns: 1fr; padding: 3.5rem .5rem 5rem; }
+  .viewer__nav { position: absolute; bottom: 1rem; }
+  .viewer__nav--prev { left: calc(50% - 60px); }
+  .viewer__nav--next { right: calc(50% - 60px); }
+}

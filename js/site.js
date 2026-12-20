@@ -147,6 +147,115 @@
     }).catch(function () {});
   })();
 
+  // ---------- Photo viewer ----------
+  // Photos that link to an image file, and large photos inside figures, open in an in-page viewer
+  // with their caption, previous/next within the same gallery, swipe on phones and keyboard keys.
+  (function () {
+    var items = [];
+    var main = document.getElementById("main");
+    if (!main) return;
+    Array.prototype.forEach.call(main.querySelectorAll("img"), function (img) {
+      var a = img.closest("a");
+      var linked = a && /\.(jpe?g|png|webp)(\?|$)/i.test(a.getAttribute("href") || "");
+      var big = !a && img.closest("figure") && (parseInt(img.getAttribute("width"), 10) || 0) >= 480 && !img.closest(".hero, .market-promo, .partner-logo, .brand");
+      if (!linked && !big) return;
+      var fig = img.closest("figure");
+      var cap = fig && fig.querySelector("figcaption");
+      var item = { img: img, src: linked ? a.getAttribute("href") : img.currentSrc || img.src, alt: img.alt || "",
+        caption: cap ? cap.textContent.trim() : "", group: img.closest(".gallery, section") };
+      items.push(item);
+      var trigger = linked ? a : img;
+      if (!linked) { img.setAttribute("tabindex", "0"); img.setAttribute("role", "button"); }
+      trigger.setAttribute("aria-label", "View photo larger" + (item.alt ? ": " + item.alt : ""));
+      trigger.classList.add("zoomable");
+      var openIt = function (e) { if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); show(item); };
+      trigger.addEventListener("click", openIt);
+      if (!linked) img.addEventListener("keydown", openIt);
+    });
+    if (!items.length) return;
+
+    var box = document.createElement("div");
+    box.className = "viewer"; box.hidden = true;
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Photo viewer");
+    box.innerHTML =
+      '<button class="viewer__close" type="button" aria-label="Close">×</button>' +
+      '<button class="viewer__nav viewer__nav--prev" type="button" aria-label="Previous photo">‹</button>' +
+      '<figure class="viewer__fig"><img alt=""><figcaption></figcaption><span class="viewer__count"></span></figure>' +
+      '<button class="viewer__nav viewer__nav--next" type="button" aria-label="Next photo">›</button>';
+    body.appendChild(box);
+    var vImg = box.querySelector("img"), vCap = box.querySelector("figcaption"), vCount = box.querySelector(".viewer__count");
+    var current = null, group = [], lastFocus = null;
+
+    function show(item) {
+      if (!current) lastFocus = document.activeElement;
+      current = item;
+      group = items.filter(function (x) { return x.group === item.group; });
+      var i = group.indexOf(item);
+      vImg.src = item.src; vImg.alt = item.alt;
+      vCap.textContent = item.caption || item.alt;
+      vCount.textContent = group.length > 1 ? (i + 1) + " / " + group.length : "";
+      box.querySelectorAll(".viewer__nav").forEach(function (b) { b.hidden = group.length < 2; });
+      box.hidden = false;
+      document.documentElement.classList.add("menu-open");
+      box.querySelector(".viewer__close").focus();
+    }
+    function step(d) {
+      if (!current || group.length < 2) return;
+      var i = (group.indexOf(current) + d + group.length) % group.length;
+      show(group[i]);
+    }
+    function close() {
+      box.hidden = true; current = null; vImg.removeAttribute("src");
+      document.documentElement.classList.remove("menu-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    box.addEventListener("click", function (e) {
+      if (e.target.closest(".viewer__close") || e.target === box) return close();
+      if (e.target.closest(".viewer__nav--prev")) return step(-1);
+      if (e.target.closest(".viewer__nav--next")) return step(1);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "ArrowRight") step(1);
+      else if (e.key === "Tab") { // keep focus inside the viewer
+        var f = Array.prototype.filter.call(box.querySelectorAll("button"), function (b) { return !b.hidden; });
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    });
+  })();
+
+  // ---------- "On this page" shortcuts for long inner pages ----------
+  (function () {
+    var holder = document.querySelector(".page-banner .container > :first-child, .ancestral-hero__panel");
+    if (!holder) return;
+    var links = [];
+    Array.prototype.forEach.call(document.querySelectorAll("main section[id]"), function (s) {
+      if (s.hidden || s.closest("[hidden]")) return;
+      var h = s.querySelector("h2");
+      if (!h) return;
+      var label = h.textContent.replace(/\s+/g, " ").trim();
+      if (label.length > 34) label = label.slice(0, 32).replace(/\s+\S*$/, "") + "…";
+      links.push('<a href="#' + s.id + '">' + label.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }) + "</a>");
+    });
+    if (links.length < 2) return;
+    var nav = document.createElement("nav");
+    nav.className = "on-page";
+    nav.setAttribute("aria-label", "On this page");
+    nav.innerHTML = '<span class="on-page__label">On this page</span>' + links.join("");
+    holder.appendChild(nav);
+  })();
+
   // Back-to-top button for long pages.
   var toTop = document.createElement("button");
   toTop.type = "button"; toTop.className = "to-top"; toTop.hidden = true;
