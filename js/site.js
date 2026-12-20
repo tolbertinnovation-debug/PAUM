@@ -47,7 +47,7 @@
 
   var header =
     '<a class="skip-link" href="#main">Skip to content</a>' +
-    '<div class="topbar"><div class="container">' +
+    '<div class="topbar" role="region" aria-label="Motto and contact"><div class="container">' +
       '<span class="topbar__motto">WEHEME MESU — THE REBIRTH</span>' +
       '<span><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp / Tel: ' + CONTACT.phoneDisplay + "</a></span>" +
     "</div></div>" +
@@ -55,7 +55,7 @@
     '<header class="site-header">' +
       '<div class="container site-header__top">' +
         '<a class="brand" href="' + base + 'index.html" aria-label="Pan-African Unification Movement (PAUM) home">' +
-          '<img src="' + base + 'assets/img/logo.jpg" alt="PAUM emblem" width="84" height="84">' +
+          '<img src="' + base + 'assets/img/logo-240.jpg" alt="PAUM emblem" width="84" height="84">' +
           '<span class="brand__text"><span class="brand__name">Pan-African Unification Movement</span>' +
           '<span class="brand__sub">PAUM · Weheme Mesu — The Rebirth</span></span>' +
         "</a>" +
@@ -74,11 +74,11 @@
     '<footer class="site-footer"><div class="container">' +
       '<div class="footer-panel">' +
         "<div>" +
-          '<div class="footer-brand"><img src="' + base + 'assets/img/logo.jpg" alt="" width="72" height="72">' +
+          '<div class="footer-brand"><img src="' + base + 'assets/img/logo-240.jpg" alt="" width="72" height="72">' +
           "<div><b>Pan-African Unification Movement</b><span class=\"small muted\">PAUM</span></div></div>" +
           '<p class="small">Committed to the ideological, spiritual, cultural, political, economic, and social unification of African people globally.</p>' +
         "</div>" +
-        "<div><h4>Organization</h4><ul>" +
+        "<div><h2 class='footer-heading'>Organization</h2><ul>" +
           '<li><a href="' + base + 'about.html">About PAUM</a></li>' +
           '<li><a href="' + base + 'leadership.html">Leadership</a></li>' +
           '<li><a href="' + base + 'projects.html">Projects</a></li>' +
@@ -86,14 +86,14 @@
           '<li><a href="' + base + 'ancestral.html">Ancestral Page</a></li>' +
           '<li><a href="' + base + 'news.html">News & Events</a></li>' +
         "</ul></div>" +
-        "<div><h4>Marketplace</h4><ul>" +
+        "<div><h2 class='footer-heading'>Marketplace</h2><ul>" +
           '<li data-when="pilot"><a href="' + base + 'marketplace/index.html">African Marketplace (pilot)</a></li>' +
           '<li data-when="pilot"><a href="' + base + 'marketplace/index.html#main">Express business interest</a></li>' +
           '<li data-when="open"><a href="' + base + 'marketplace/index.html#shop">Shop the African Marketplace</a></li>' +
           '<li data-when="open"><a href="' + base + 'marketplace/index.html#track">Track an order</a></li>' +
           '<li data-when="open"><a href="' + base + 'marketplace/index.html#become-partner">Sell with PAUM</a></li>' +
         "</ul></div>" +
-        "<div><h4>Get Involved</h4><ul>" +
+        "<div><h2 class='footer-heading'>Get Involved</h2><ul>" +
           '<li><a href="' + base + 'join.html#inquiry">Membership Inquiry</a></li>' +
           '<li><a href="' + base + 'join.html#opportunities">Volunteer Opportunities</a></li>' +
           '<li><a href="' + base + 'join.html#partnerships">Partnership Inquiry</a></li>' +
