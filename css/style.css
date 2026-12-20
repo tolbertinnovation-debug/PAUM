@@ -1287,3 +1287,11 @@ button.product__img { border: 0; padding: 0; width: 100%; cursor: zoom-in; font:
 .chat__card .btn { min-height: 38px; }
 .pd__tile { min-height: 240px; height: 100%; display: grid; place-items: center; align-content: center; color: #FFF6DE; text-align: center; font-weight: 700; }
 .pd__tile .glyph { font-size: 4rem; display: block; }
+
+/* Marketplace wording: pilot by default, open-store wording once the store is opened in /admin */
+[data-when="open"] { display: none !important; }
+html.store-open [data-when="pilot"] { display: none !important; }
+html.store-open p[data-when="open"], html.store-open li[data-when="open"] { display: block !important; }
+html.store-open div[data-when="open"] { display: flex !important; }
+html.store-open span[data-when="open"] { display: inline-block !important; }
+.nav-soon--open { background: var(--green); color: #fff; }

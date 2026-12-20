@@ -18,6 +18,14 @@ function allowedOrigin(origin) {
   return "";
 }
 
+// Tiny, cacheable answer used by every page to switch the "Pilot" labels to the open-store wording.
+async function storeStatus(req, res) {
+  let open = false;
+  if (S.storeReady()) { try { open = !!(await S.getSettings()).open; } catch (e) { open = false; } }
+  res.setHeader("Cache-Control", "public, max-age=30, s-maxage=30, stale-while-revalidate=120");
+  res.status(200).json({ open });
+}
+
 async function catalog(req, res) {
   const admin = S.isAdmin(req);
   if (!S.storeReady()) return res.status(200).json({ ready: false, settings: { open: false }, products: [], categories: S.CATEGORIES });
@@ -142,9 +150,10 @@ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).end();
   const action = S.query(req).get("action") || "";
-  if (action !== "image") res.setHeader("Cache-Control", "no-store");
+  if (action !== "image" && action !== "status") res.setHeader("Cache-Control", "no-store");
   try {
     if (req.method === "GET" && action === "catalog") return await catalog(req, res);
+    if (req.method === "GET" && action === "status") return await storeStatus(req, res);
     if (req.method === "GET" && action === "image") return await image(req, res);
     if (req.method === "POST" && !/application\/json/i.test(req.headers["content-type"] || "")) throw S.httpError(415, "Send JSON.");
     if (req.method === "POST" && action === "order") return await placeOrder(req, res);
