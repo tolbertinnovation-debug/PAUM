@@ -1,15 +1,16 @@
 // Shared code for the PAUM African Marketplace API (store.js, admin.js, chat.js).
 // Files in api/_lib are not served as endpoints; Vercel only bundles them.
 //
-// Storage: Upstash Redis over its REST API (Vercel → Storage → Upstash for Redis).
-// Connecting it to the project adds these variables automatically:
-//   KV_REST_API_URL + KV_REST_API_TOKEN   (or UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN)
+// Storage: a Redis database connected to the Vercel project. Either kind works:
+//   Vercel "Redis" database        → REDIS_URL  (redis:// or rediss://)
+//   Upstash for Redis (REST API)   → KV_REST_API_URL + KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL + _TOKEN)
 // Admin sign-in:
 //   ADMIN_PASSWORD        (required for /admin) the store manager's password
 //   ADMIN_SESSION_SECRET  (optional) signs sign-in cookies; changing the password also signs everyone out
 "use strict";
 
 const crypto = require("crypto");
+const redisTcp = require("./redis-tcp");
 
 const K = {
   products: "paum:products",
@@ -71,11 +72,25 @@ function redisConfig() {
 function storeVarNames() {
   return Object.keys(process.env).filter((n) => /KV_|REDIS|UPSTASH/i.test(n)).sort();
 }
-function storeReady() { return !!redisConfig(); }
+function redisUrl() {
+  const env = process.env;
+  if (/^rediss?:\/\//.test(env.REDIS_URL || "")) return env.REDIS_URL;
+  if (/^rediss?:\/\//.test(env.KV_URL || "")) return env.KV_URL;
+  const name = Object.keys(env).find((n) => /(^|_)(REDIS_URL|KV_URL)$/.test(n) && /^rediss?:\/\//.test(env[n] || ""));
+  return name ? env[name] : "";
+}
+function storeReady() { return !!(redisConfig() || redisUrl()); }
 
 async function redis(cmd) {
   const c = redisConfig();
-  if (!c) throw httpError(503, "The store database is not connected yet.");
+  if (!c) {
+    const url = redisUrl();
+    if (!url) throw httpError(503, "The store database is not connected yet.");
+    try { return await redisTcp.command(url, cmd); } catch (e) {
+      console.error("Redis error", e && e.message);
+      throw httpError(502, "The store database did not answer. Please try again.");
+    }
+  }
   const r = await fetch(c.url, {
     method: "POST",
     headers: { Authorization: "Bearer " + c.token, "Content-Type": "application/json" },
@@ -219,7 +234,7 @@ const SESSION_DAYS = 7;
 function sessionSecret() {
   const pw = process.env.ADMIN_PASSWORD || "";
   return crypto.createHash("sha256")
-    .update((process.env.ADMIN_SESSION_SECRET || "") + "|" + pw + "|" + ((redisConfig() || {}).token || ""))
+    .update((process.env.ADMIN_SESSION_SECRET || "") + "|" + pw + "|" + ((redisConfig() || {}).token || redisUrl()))
     .digest();
 }
 function sign(payload) { return crypto.createHmac("sha256", sessionSecret()).update(payload).digest("base64url"); }

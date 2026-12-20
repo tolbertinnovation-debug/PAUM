@@ -49,11 +49,12 @@ On GitHub Pages there is no server, so the chat is hidden there. To show it on G
 ## African Marketplace store and Store Manager (`/admin`)
 
 Products, photos, orders and payments are managed in the browser at **`https://<your-vercel-address>/admin/`**,
-with no coding. Everything is saved in a small database (Upstash Redis, free tier) connected to the Vercel project.
+with no coding. Everything is saved in a Redis database connected to the Vercel project (Vercel's **Redis**
+database, which gives `REDIS_URL`, or **Upstash for Redis**, which gives `KV_REST_API_URL`/`KV_REST_API_TOKEN`; both work).
 
 **Set up (one time, in Vercel)**
-1. Vercel → project **paum** → **Storage** → **Create Database** → **Upstash for Redis** (free plan) → connect it to
-   the **paum** project (all environments). This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically.
+1. Vercel → project **paum** → **Storage** → **Create Database** → **Redis** (or Upstash for Redis), free plan →
+   connect it to the **paum** project (all environments). This adds the database address automatically.
 2. Vercel → **Settings → Environment Variables** → add `ADMIN_PASSWORD`: a long password only the store managers know.
    (Changing it later signs everyone out.)
 3. `GRANDPA_AI_API_KEY` (already set for the chatbot) also powers the store assistant.
@@ -86,7 +87,7 @@ chatbot nor the customer can mark a payment as confirmed. Prices, totals and sto
 server. Limits: 8 orders per hour per connection, 8 sign-in attempts per 15 minutes.
 
 Server code: `api/store.js` (public store), `api/admin.js` (Store Manager), `api/chat.js` (chatbot, including the
-shopping guide), shared code in `api/_lib/store.js`. The dashboard is `admin/`.
+shopping guide), shared code in `api/_lib/store.js` and `api/_lib/redis-tcp.js` (Redis connection, no extra packages). The dashboard is `admin/`.
 
 ## Editing guide (for Steve Biko / PAUM media team)
 
