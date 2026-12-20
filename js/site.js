@@ -172,6 +172,14 @@
     onScroll();
   }
 
+  // Light, safe formatting for AI replies: text is escaped first, then **bold** becomes <b>.
+  function richText(el, text) {
+    var safe = String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+    el.innerHTML = safe.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/^\s*[-*] /gm, "• ").replace(/^#{1,4} /gm, "");
+  }
+
   // ---------- Grandpa Rakhuten chat ----------
   (function () {
     var host = location.hostname;
@@ -215,11 +223,27 @@
     var starters = root.querySelector(".chat__starters");
     var sendBtn = root.querySelector(".chat__send");
 
-    function bubble(role, text) {
+    // On the marketplace page Grandpa is also the shopping guide (when the store is open).
+    function storeMode() { return page === "marketplace" && !!(window.PAUM_STORE && window.PAUM_STORE.open); }
+    // Replies can end with an action block (order / status / payment) that becomes a card.
+    var BLOCK = /```\s*(order|status|payment)\s*\n?([\s\S]*?)```/i;
+    function bubble(role, text, live) {
+      var action = null;
+      if (role === "assistant") {
+        var m = BLOCK.exec(text);
+        if (m) {
+          try { action = { kind: m[1].toLowerCase(), data: JSON.parse(m[2]) }; } catch (e) { action = null; }
+          text = text.replace(BLOCK, "").replace(/```[a-z]*\s*```/gi, "").trim();
+        }
+      }
       var d = document.createElement("div");
       d.className = "chat__msg chat__msg--" + role;
-      d.textContent = text;
-      log.appendChild(d);
+      if (role === "assistant") richText(d, text); else d.textContent = text;
+      if (text) log.appendChild(d);
+      if (live && action && window.PAUM_STORE && window.PAUM_STORE.chatCard) {
+        var card = window.PAUM_STORE.chatCard(action.kind, action.data);
+        if (card) { card.classList.add("chat__card"); log.appendChild(card); }
+      }
       log.scrollTop = log.scrollHeight;
       return d;
     }
@@ -251,16 +275,30 @@
 
     function render() {
       log.innerHTML = "";
-      bubble("assistant", "Welcome, beloved. I am " + CHATBOT.name + ". Sit with me a while. What wisdom do you seek from the Ancestors today?");
+      var shop = storeMode();
+      root.querySelector(".chat__head small").textContent = shop ? "Marketplace guide · powered by Grandpa AI" : "Ancestral wisdom guide · powered by Grandpa AI";
+      bubble("assistant", shop
+        ? "Welcome to the African Marketplace, beloved. I am " + CHATBOT.name + ". I can tell you about our products and the businesses behind them, help you place an order, and record your payment. What are you looking for today?"
+        : "Welcome, beloved. I am " + CHATBOT.name + ". Sit with me a while. What wisdom do you seek from the Ancestors today?");
       history.forEach(function (m) { bubble(m.role, m.content); });
+      starters.innerHTML = "";
+      (shop
+        ? ["What products do you have?", "Help me place an order", "Check my order", "How do I pay?"]
+        : ["What is Sankofa?", "Teach me about Ma’at", "How can I join PAUM?", "Share a proverb for today"]
+      ).forEach(function (q) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = q;
+        b.addEventListener("click", function () { send(q); });
+        starters.appendChild(b);
+      });
       starters.hidden = history.length > 0;
     }
-    ["What is Sankofa?", "Teach me about Ma’at", "How can I join PAUM?", "Share a proverb for today"].forEach(function (q) {
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = q;
-      b.addEventListener("click", function () { send(q); });
-      starters.appendChild(b);
-    });
+    // Lets the store page open the chat with a question ready (e.g. "Ask about this product").
+    window.PAUM_CHAT = {
+      open: function () { setOpen(true); },
+      ask: function (q) { setOpen(true); send(q); },
+      rerender: function () { if (log.childElementCount) render(); },
+    };
 
     function setOpen(open) {
       panel.hidden = !open;
@@ -283,14 +321,14 @@
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.slice(-12) }),
+        body: JSON.stringify({ messages: history.slice(-12), mode: storeMode() ? "store" : undefined }),
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (x) {
           wait.stop();
           if (x.ok && x.d.reply) {
             history.push({ role: "assistant", content: x.d.reply });
-            bubble("assistant", x.d.reply);
+            bubble("assistant", x.d.reply, true);
           } else {
             history.pop();
             bubble("error", x.d.error || "The Ancestors could not be reached just now. Please try again shortly.");

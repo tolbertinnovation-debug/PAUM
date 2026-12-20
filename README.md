@@ -15,7 +15,7 @@ Plain HTML, CSS and JavaScript — no build step. It can be hosted on any static
 | Ancestral Page | `ancestral.html` | Weheme Mesu artwork, Eye of Heru, Ma'at, William R. Tolbert Jr. heritage (reburial scroll, coins, O.A.U. '79), Words of Wisdom gallery, teachings + remembrance |
 | News & Events | `news.html` | PAUM announcements (incl. PAUM × ASL collaboration, Day of Reburial), events calendar, external African news sources |
 | Join & Contact | `join.html` | Membership **inquiry** (not registration), volunteer grant writer, partner logos (Tolbert Innovation Hub, The African School of Linguistics) and partnership requirements, contact |
-| African Marketplace | `marketplace/index.html` | **Locked — "Coming Soon" page.** The full shop (categories, filters, search, cart, partner profiles, application, policies) is kept in git history; to reopen it run `git checkout 0fec4ba -- marketplace/index.html`, raise the `?v=` number, and restore the marketplace links on the home page, Join page and footer (`js/site.js`). |
+| African Marketplace | `marketplace/index.html` + `marketplace/store.js` | **Live store run from the Store Manager (`/admin`)** — products, photos, cart, orders, mobile-money payment references, order tracking and the Grandpa Rakhuten shopping guide. While the store is switched **closed** in the Store Manager (the default) visitors see the Pilot Phase page with the expression-of-interest form. On GitHub Pages (no server) the pilot page always shows. |
 
 
 ## Grandpa Rakhuten chatbot and Vercel hosting
@@ -46,14 +46,54 @@ On GitHub Pages there is no server, so the chat is hidden there. To show it on G
 `CHATBOT.remoteEndpoint` in `js/site.js` to `https://<your-vercel-address>/api/chat`, then add
 `https://tolbertinnovation-debug.github.io` to an `ALLOWED_ORIGINS` variable on Vercel.
 
+## African Marketplace store and Store Manager (`/admin`)
+
+Products, photos, orders and payments are managed in the browser at **`https://<your-vercel-address>/admin/`**,
+with no coding. Everything is saved in a small database (Upstash Redis, free tier) connected to the Vercel project.
+
+**Set up (one time, in Vercel)**
+1. Vercel → project **paum** → **Storage** → **Create Database** → **Upstash for Redis** (free plan) → connect it to
+   the **paum** project (all environments). This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically.
+2. Vercel → **Settings → Environment Variables** → add `ADMIN_PASSWORD`: a long password only the store managers know.
+   (Changing it later signs everyone out.)
+3. `GRANDPA_AI_API_KEY` (already set for the chatbot) also powers the store assistant.
+4. **Deployments → ⋯ → Redeploy**, then open `/admin/` and sign in.
+
+**What the Store Manager does**
+- **Products:** add, edit, hide/show, delete; up to 6 photos each (resized automatically); price, stock (blank =
+  unlimited), category, business/maker, country, featured. "✨ Write with AI" drafts a description from the photo.
+- **Orders:** every order gets a number like `PAUM-7K3QX`. Filter by status, see the customer, items and the payment
+  reference they sent, then **Confirm payment** (only after checking the money arrived), **Mark completed** or
+  **Cancel** (stock goes back). One-tap WhatsApp message to the customer for each status.
+- **✨ Assistant:** chat with Grandpa AI to manage the store ("Add a kente stole, $45, 5 in stock", "the shea butter
+  is back, 20 in stock", "hide the bag", "which orders need checking?"). Attach a photo with 📷 and it writes the
+  listing. It proposes each change as a card; **nothing changes until you press Apply**.
+- **Settings:** open/close the store, currency (US$ or L$), payment methods and instructions (e.g. Orange Money,
+  MTN Mobile Money with the number and account name), delivery information, a notice above the products, and the
+  WhatsApp number. While the store is closed, a signed-in manager can still preview it and place test orders
+  (marked "Test").
+
+**How customers buy**
+1. Add products to the cart (or ask Grandpa Rakhuten on the marketplace page to help them choose and order).
+2. Place the order with name, phone and delivery address → they get the order number and payment instructions.
+3. Pay by mobile money/bank using the order number as reference, then send the transaction ID (cart, the "Track
+   an order" section, or the chat). The order shows "Payment sent — being verified".
+4. A store manager checks the money arrived and presses **Confirm payment**; the customer sees "Payment confirmed"
+   when they check their order (by order number + phone, on the page or in the chat).
+
+Payments are confirmed by people, not automatically: there is no mobile-money API connected, and neither the
+chatbot nor the customer can mark a payment as confirmed. Prices, totals and stock are always worked out on the
+server. Limits: 8 orders per hour per connection, 8 sign-in attempts per 15 minutes.
+
+Server code: `api/store.js` (public store), `api/admin.js` (Store Manager), `api/chat.js` (chatbot, including the
+shopping guide), shared code in `api/_lib/store.js`. The dashboard is `admin/`.
+
 ## Editing guide (for Steve Biko / PAUM media team)
 
 - **Navigation, phone number, email, footer:** `js/site.js` (top of file). Edit once, every page updates.
   Official email (`paum54.africa@gmail.com`) and website (`www.paum54.africa`) are set in `CONTACT`.
 - **Colors and fonts:** `css/style.css` → `:root` variables. Text always sits on gold panels.
-- **Marketplace products, categories and partners:** `marketplace/products.js`. Every current entry is a
-  **sample** (`sample: true`) for layout review — replace with approved partners and real products.
-  Product photos go in `marketplace/img/` and are referenced as `image: "img/file.jpg"`.
+- **Marketplace products, photos, prices and payment methods:** in the Store Manager at `/admin/` (see above), not in code.
 - **Leader photos:** put photos in `assets/img/leaders/` and replace the initials block in `leadership.html` with an `<img>` (see the CEO card for an example).
 - **Images:** `assets/img/`.
 - **After changing CSS or JavaScript:** raise the version number in every page's links (e.g. `style.css?v=2` → `?v=3`)
@@ -61,9 +101,8 @@ On GitHub Pages there is no server, so the chat is hidden there. To show it on G
 
 ## Forms and orders
 
-There is no server yet. The membership inquiry, partner application and marketplace checkout open
-**WhatsApp** with the message pre-filled for PAUM at +231 776 873 650. When an online payment provider is
-chosen (Strikingly Simple Store, Shopify, Stripe, PayPal, mobile money), the cart can be connected to it.
+The membership inquiry, partnership and seller application forms open **WhatsApp** with the message
+pre-filled for PAUM at +231 776 873 650. Marketplace orders are saved in the Store Manager (see above).
 
 ## Content rules honored (from PAUM leadership)
 
