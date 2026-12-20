@@ -24,6 +24,8 @@ async function me(req, res) {
   res.status(200).json({
     admin: S.isAdmin(req),
     configured: { password: !!process.env.ADMIN_PASSWORD, store: S.storeReady(), ai: !!process.env.GRANDPA_AI_API_KEY },
+    // Only before the store works: which database-like setting names this deployment can see (no values).
+    storeVars: S.storeReady() ? undefined : S.storeVarNames(),
   });
 }
 
