@@ -1156,7 +1156,7 @@ h2 { color: var(--green-ink); }
   .main-nav a[aria-current="page"]::after { display: none; }
   .nav-cta-mobile { display: block; border-top: 0 !important; }
   .nav-cta-mobile a { justify-content: center !important; margin-top: .6rem; border-radius: 999px !important; background: var(--green); color: #fff !important; border: 2px solid var(--gold); }
-  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open { overflow: hidden; }
 }
 
 /* Clearer keyboard focus on dark backgrounds */
@@ -1478,4 +1478,61 @@ a.card:hover, .card--hover:hover { box-shadow: 0 2px 4px rgba(5,61,34,.06), 0 16
   .officers .person__alt { margin: 0; }
   .officers .person h3 { font-size: 1.12rem; margin-bottom: .2rem; }
   .officers .person p { font-size: .95rem; margin-bottom: .5rem; }
+}
+
+/* =========================================================
+   Navigation, round 7
+   ========================================================= */
+.nav-mini-brand, .nav-meta-mobile { display: none; }
+
+@media (min-width: 1081px) {
+  .main-nav .container { display: flex; align-items: center; }
+  .main-nav ul { flex: 1; justify-content: center; }
+  /* Small emblem slides in once only the menu bar is left on screen */
+  .nav-mini-brand { display: block; flex: none; width: 0; opacity: 0; overflow: hidden; visibility: hidden;
+    transition: width .25s var(--ease), opacity .2s ease, margin .25s var(--ease), visibility 0s .25s; }
+  .nav-mini-brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; display: block; }
+  .is-stuck .nav-mini-brand { width: 44px; margin-right: .6rem; opacity: 1; visibility: visible; transition: width .25s var(--ease), opacity .2s ease .05s, margin .25s var(--ease); }
+  .site-header.is-stuck .main-nav { box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+  /* Even link heights; the Marketplace pill is lighter and the same height as the others */
+  .main-nav a { line-height: 1.2; border-radius: 999px; }
+  .main-nav a.nav-market { padding-block: .5rem; box-shadow: inset 0 0 0 1px rgba(14, 11, 8, .08); }
+  .main-nav a[aria-current="page"]:not(.nav-market) { background: rgba(255, 246, 222, .08); }
+}
+
+@media (max-width: 1080px) {
+  /* The chat button never sits over the open menu */
+  html.nav-open .chat { display: none; }
+  .main-nav.is-open { animation: navIn .22s var(--ease); }
+  /* Every page is a plain row: label, then badge, then the chevron on the right */
+  .main-nav a { justify-content: flex-start !important; gap: .55rem; }
+  .main-nav li:not(.nav-cta-mobile):not(.nav-meta-mobile) a::before { content: "›"; order: 2; margin-left: auto; color: var(--gold); opacity: .7; font-size: 1.3rem; line-height: 1; }
+  .main-nav a.nav-market { background: transparent; color: #FFF6DE; margin: 0; padding: .85rem .6rem; border-radius: 8px; text-align: left; box-shadow: none; }
+  .main-nav a.nav-market:hover { background: rgba(255, 246, 222, .12); color: var(--gold); }
+  .main-nav a.nav-market[aria-current="page"] { background: rgba(233, 196, 104, .12); box-shadow: inset 4px 0 0 var(--gold); color: var(--gold); }
+  .main-nav li:has(.nav-market) { border-top: 1px solid rgba(255, 246, 222, .12); }
+  .main-nav .nav-soon { margin-left: 0; }
+  /* Contact line at the foot of the menu */
+  .nav-meta-mobile { display: grid; gap: .25rem; justify-items: center; padding-top: 1rem; border-top: 0 !important; text-align: center; }
+  .nav-meta-mobile a { display: inline-flex !important; justify-content: center !important; padding: .5rem .8rem !important; color: var(--gold) !important; font-weight: 700; font-size: .98rem !important; }
+  .nav-meta-mobile span { font-family: var(--font-display); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 246, 222, .6); }
+}
+@keyframes navIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .main-nav.is-open { animation: none; } }
+.nav-meta-mobile a::before { content: none !important; }
+.main-nav a.nav-mini-brand { padding: 0; background: none; border-radius: 50%; }
+.main-nav a.nav-mini-brand img { max-width: none; }
+@media (max-width: 1080px) {
+  .main-nav a.nav-mini-brand { display: none !important; }
+  .main-nav .nav-cta-mobile a { justify-content: center !important; }
+}
+/* Scroll lock for the menu and photo viewer: lock only the page itself. Locking <body> too
+   turned it into its own scroll box, which threw the sticky header (and the open menu) off-screen
+   when the menu was opened partway down a page. */
+html.menu-open { overflow: hidden; }
+html.menu-open body { overflow: visible; }
+@media (max-width: 1080px) {
+  html.nav-open .to-top { display: none; }
+  .main-nav .nav-soon { background: transparent; box-shadow: inset 0 0 0 1px rgba(233, 196, 104, .6); color: var(--gold); }
+  .main-nav .nav-soon--open { background: var(--green); box-shadow: none; color: #fff; }
 }

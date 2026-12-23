@@ -62,8 +62,11 @@
         '<a class="btn btn--gold header-cta" href="' + base + 'join.html#inquiry">Membership Inquiry</a>' +
         '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle__bars" aria-hidden="true"></span>Menu</button>' +
       "</div>" +
-      '<nav class="main-nav" id="main-nav" aria-label="Main"><div class="container"><ul>' + navHTML() +
+      '<nav class="main-nav" id="main-nav" aria-label="Main"><div class="container">' +
+        '<a class="nav-mini-brand" href="' + base + 'index.html" aria-label="PAUM home"><img src="' + base + 'assets/img/logo-240.jpg" alt="" width="40" height="40"></a>' +
+        "<ul>" + navHTML() +
         '<li class="nav-cta-mobile"><a href="' + base + 'join.html#inquiry">Membership Inquiry</a></li>' +
+        '<li class="nav-meta-mobile"><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp / Tel: ' + CONTACT.phoneDisplay + '</a><span>Weheme Mesu — The Rebirth</span></li>' +
       "</ul></div></nav>" +
     "</header>" +
     '<div class="nav-backdrop" hidden></div>';
@@ -121,17 +124,35 @@
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.lastChild.nodeValue = open ? "Close" : "Menu";
     document.documentElement.classList.toggle("menu-open", open);
+    document.documentElement.classList.toggle("nav-open", open);
     if (backdrop) backdrop.hidden = !open;
+    if (open) { fitMenu(); var first = nav.querySelector("li a"); if (first) first.focus({ preventScroll: true }); }
+    else nav.style.maxHeight = "";
+  }
+  // The phone menu scrolls inside whatever room is left below the header, so every item stays reachable.
+  function fitMenu() {
+    if (!nav.classList.contains("is-open")) return;
+    nav.style.maxHeight = Math.max(200, window.innerHeight - nav.getBoundingClientRect().top - 8) + "px";
   }
   if (toggle && nav) {
     toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
+      // Keep keyboard focus inside the open phone menu (toggle + menu links).
+      if (e.key === "Tab" && nav.classList.contains("is-open")) {
+        var items = [toggle].concat([].slice.call(nav.querySelectorAll("ul a")));
+        var at = items.indexOf(document.activeElement);
+        if (e.shiftKey && at <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (!e.shiftKey && (at === items.length - 1 || at === -1)) { e.preventDefault(); items[0].focus(); }
+      }
     });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     if (backdrop) backdrop.addEventListener("click", function () { setMenu(false); });
     // Leaving the phone layout (rotating, resizing) always closes the menu.
-    window.addEventListener("resize", function () { if (window.innerWidth > 1080 && nav.classList.contains("is-open")) setMenu(false); });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1080 && nav.classList.contains("is-open")) setMenu(false);
+      else fitMenu();
+    });
   }
 
   // Marketplace wording follows the store's real state (set in the Store Manager): "Pilot" until it opens.
@@ -287,9 +308,12 @@
 
   // Soft shadow under the sticky header once the page scrolls.
   var siteHeader = document.querySelector(".site-header");
+  var mainNav = document.getElementById("main-nav");
   if (siteHeader) {
     var onScroll = function () {
       siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+      // Desktop: once only the menu bar is left on screen, show the small emblem in it.
+      if (mainNav) siteHeader.classList.toggle("is-stuck", window.innerWidth > 1080 && mainNav.getBoundingClientRect().top < 1);
       toTop.hidden = window.scrollY < 900;
       body.classList.toggle("is-scrolled-far", window.scrollY > 140);
     };
