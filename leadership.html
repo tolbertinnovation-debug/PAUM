@@ -6,10 +6,9 @@
   <title>Leadership — PAUM</title>
   <meta name="description" content="The leadership of the Pan-African Unification Movement (PAUM), including biographies of President Agnes Martu Williams Rue, Founder &amp; CEO Ezekiel Tolbert (Ezekiel Khepera Rakhuten), and Co-Founder Shai Kwei-Armah.">
   <link rel="icon" href="assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body data-page="leadership" data-base="">
   <div id="site-header"></div>
@@ -34,7 +33,7 @@
         </div>
         <div class="grid grid--4 officers">
           <article class="card person card--top-red">
-            <div class="person__photo"><img src="assets/img/leaders/agnes-rue.jpg" alt="Portrait of Agnes Martu Williams Rue" width="900" height="900" loading="lazy"></div>
+            <div class="person__photo"><img src="assets/img/leaders/agnes-rue.jpg" srcset="assets/img/leaders/agnes-rue-600.jpg 600w, assets/img/leaders/agnes-rue.jpg 900w" sizes="(max-width: 700px) 80vw, 300px" alt="Portrait of Agnes Martu Williams Rue" width="900" height="900" loading="lazy"></div>
             <div class="person__role">President · PAUM Liberia</div>
             <h3>Agnes Martu Williams Rue</h3>
             <p class="person__alt">Registered Nurse · Bong County, Liberia</p>
@@ -42,7 +41,7 @@
             <a class="link-arrow" href="#agnes-rue">Read full biography</a>
           </article>
           <article class="card person card--top-green">
-            <div class="person__photo"><img src="assets/img/leaders/ezekiel-tolbert-regalia.jpg" alt="Portrait of Ezekiel Tolbert in African regalia" width="900" height="900" loading="lazy"></div>
+            <div class="person__photo"><img src="assets/img/leaders/ezekiel-tolbert-regalia.jpg" srcset="assets/img/leaders/ezekiel-tolbert-regalia-600.jpg 600w, assets/img/leaders/ezekiel-tolbert-regalia.jpg 900w" sizes="(max-width: 700px) 80vw, 300px" alt="Portrait of Ezekiel Tolbert in African regalia" width="900" height="900" loading="lazy"></div>
             <div class="person__role">Founder &amp; Chief Executive Officer</div>
             <h3>Ezekiel Tolbert</h3>
             <p class="person__alt">Ezekiel Khepera Rakhuten</p>
@@ -50,7 +49,7 @@
             <a class="link-arrow" href="#ezekiel-tolbert">Read full biography</a>
           </article>
           <article class="card person card--top-red">
-            <div class="person__photo"><img src="assets/img/leaders/shai-kwei-armah.jpg" alt="Portrait of Shai Kwei-Armah" width="900" height="900" loading="lazy"></div>
+            <div class="person__photo"><img src="assets/img/leaders/shai-kwei-armah.jpg" srcset="assets/img/leaders/shai-kwei-armah-600.jpg 600w, assets/img/leaders/shai-kwei-armah.jpg 900w" sizes="(max-width: 700px) 80vw, 300px" alt="Portrait of Shai Kwei-Armah" width="900" height="900" loading="lazy"></div>
             <div class="person__role">Co-Founder &amp; Officer</div>
             <h3>Shai Kwei-Armah</h3>
             <p class="person__alt">Ghana · Cincinnati, Ohio</p>
@@ -210,6 +209,6 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="js/site.js?v=26"></script>
+  <script src="js/site.js?v=27"></script>
 </body>
 </html>
