@@ -74,7 +74,7 @@
     '<footer class="site-footer"><div class="container">' +
       '<div class="footer-panel">' +
         "<div>" +
-          '<div class="footer-brand"><img src="' + base + 'assets/img/logo-240.jpg" alt="" width="72" height="72">' +
+          '<div class="footer-brand"><img src="' + base + 'assets/img/logo-240.jpg" alt="" width="72" height="72" loading="lazy">' +
           "<div><b>Pan-African Unification Movement</b><span class=\"small muted\">PAUM</span></div></div>" +
           '<p class="small">Committed to the ideological, spiritual, cultural, political, economic, and social unification of African people globally.</p>' +
         "</div>" +
@@ -104,7 +104,7 @@
       '<div class="footer-bottom"><span class="motto">❤️🖤💚 WEHEME MESU — THE REBIRTH</span>' +
       "© " + year + " Pan-African Unification Movement (PAUM). All rights reserved." +
       '<a class="powered-by" href="https://www.tolbertinnovationhub.org/" target="_blank" rel="noopener">' +
-        '<img src="' + base + 'assets/img/partners/tolbert-innovation-hub.png" alt="" width="28" height="28" loading="lazy">' +
+        '<img src="' + base + 'assets/img/partners/tolbert-innovation-hub-64.png" alt="" width="28" height="28" loading="lazy">' +
         "<span>Website powered by <b>Tolbert Innovation Hub</b></span></a></div>" +
     "</div></footer>";
 
@@ -161,7 +161,7 @@
       if (!linked && !big) return;
       var fig = img.closest("figure");
       var cap = fig && fig.querySelector("figcaption");
-      var item = { img: img, src: linked ? a.getAttribute("href") : img.currentSrc || img.src, alt: img.alt || "",
+      var item = { img: img, src: linked ? a.getAttribute("href") : img.src, alt: img.alt || "",
         caption: cap ? cap.textContent.trim() : "", group: img.closest(".gallery, section") };
       items.push(item);
       var trigger = linked ? a : img;
