@@ -1422,3 +1422,35 @@ img.zoomable:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px
   .home-agri { grid-template-columns: 1fr; }
   .home-agri__video { max-width: 260px; margin-inline: auto; }
 }
+
+/* =========================================================
+   Colour & polish, round 5
+   Black buttons become deep emerald, outlines follow the emerald
+   ink, sand and ivory sections are easier to tell apart.
+   ========================================================= */
+:root { --gold-soft: #F4E5BE; }
+html { accent-color: var(--green); }
+::selection { background: var(--gold); color: var(--black); }
+
+.btn--black { background: var(--green-ink); color: var(--gold); }
+.btn--black:hover { background: #032B18; color: #FFF6DE; }
+.btn--green { background: linear-gradient(135deg, var(--green), var(--green-deep)); color: #FFF6DE; }
+.btn--green:hover { background: var(--green-deep); color: #fff; }
+.btn--outline { color: var(--green-ink); border-color: var(--green-ink); }
+.btn--outline:hover { background: var(--green-ink); border-color: var(--green-ink); color: var(--gold); }
+.section--pattern :is(.card, .market-promo__body) .btn--outline { color: var(--green-ink); border-color: var(--green-ink); }
+.section--pattern :is(.card, .market-promo__body) .btn--outline:hover,
+.section--pattern .btn--outline:hover { background: var(--green-ink); border-color: var(--green-ink); color: var(--gold); }
+
+/* Links in running text: emerald underline that fills in on hover */
+main p a:not(.btn), main li a:not(.btn) { text-decoration-color: rgba(11, 122, 67, .45); }
+main p a:not(.btn):hover, main li a:not(.btn):hover { text-decoration-color: currentColor; }
+
+/* Cards: warmer edge and a clearer lift on links */
+.card { border-color: rgba(5, 61, 34, .12); }
+a.card:hover, .card--hover:hover { box-shadow: 0 2px 4px rgba(5,61,34,.06), 0 16px 36px rgba(5,61,34,.16); }
+
+/* Event date tiles pick up the emerald */
+.event__date { background: linear-gradient(160deg, var(--green-ink), #021f11); }
+.section--gold .kicker { color: var(--green-deep); }
+.section--gold .news-related .kicker { color: var(--gold); }
