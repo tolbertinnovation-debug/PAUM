@@ -1341,3 +1341,38 @@ img.zoomable:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px
 
 /* Accessibility, round 3 */
 .ancestral-hero__panel .kicker { color: var(--green-ink); }
+
+/* News feature: 2026 Liberian Diaspora Conference */
+.news-feature { padding: clamp(1.25rem, 3.5vw, 2.5rem); }
+.news-feature > h2 { margin-bottom: 1.25rem; }
+.news-feature__intro { align-items: start; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.news-feature__intro .framed img { height: auto; }
+.news-feature__cap { padding: .7rem .9rem; font-size: .9rem; color: var(--ink); background: var(--gold-cream); }
+.news-feature__body p:last-child { margin-bottom: 0; }
+.news-feature__word { margin: clamp(1.5rem, 4vw, 2.5rem) 0; padding: clamp(1rem, 3vw, 1.75rem); background: var(--gold-cream); border-left: 6px solid var(--green); border-radius: var(--radius); }
+.news-feature__word .bio__quote { margin: .5rem 0 1rem; }
+.news-feature__sign { margin: 0; line-height: 1.45; }
+.news-feature__sub { margin-bottom: 1rem; }
+.news-feature__media { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.news-video { margin: 0; position: sticky; top: 100px; }
+.news-video video { display: block; width: 100%; height: auto; aspect-ratio: 478 / 850; max-height: 78vh; background: #000; border-radius: var(--radius); box-shadow: var(--shadow); }
+.news-video figcaption { font-size: .9rem; margin-top: .55rem; color: var(--ink); }
+.news-gallery { columns: 2 220px; }
+.news-related { display: grid; grid-template-columns: 140px 1fr; gap: 1.25rem; align-items: center; margin-top: 1.5rem; padding: 1rem; background: var(--black); color: #F5EBD3; border-radius: var(--radius); }
+.news-related img { width: 140px; height: auto; border-radius: var(--radius-sm); }
+.news-related h3 { color: var(--gold); margin-bottom: .4rem; }
+.news-related .kicker { color: var(--gold); }
+.news-related p { color: #F5EBD3; }
+.news-related .btn { margin: .25rem .4rem .25rem 0; }
+.news-related .btn--black { background: var(--gold); color: var(--black); }
+.news-related .btn--outline { color: var(--gold); border-color: var(--gold); }
+@media (max-width: 860px) {
+  .news-feature__intro { grid-template-columns: 1fr; }
+  .news-feature__intro .framed { max-width: 460px; }
+  .news-feature__media { grid-template-columns: 1fr; }
+  .news-video { position: static; max-width: 320px; margin-inline: auto; }
+}
+@media (max-width: 520px) {
+  .news-related { grid-template-columns: 1fr; text-align: left; }
+  .news-related img { width: 120px; }
+}
