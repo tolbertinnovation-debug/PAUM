@@ -291,10 +291,27 @@
     var onScroll = function () {
       siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
       toTop.hidden = window.scrollY < 900;
-      body.classList.toggle("is-scrolled-far", window.scrollY > 300);
+      body.classList.toggle("is-scrolled-far", window.scrollY > 140);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+  }
+
+  // Reading progress on long pages: a thin red-gold-green bar at the very top.
+  if (/^(leadership|ancestral|news|about)$/.test(body.getAttribute("data-page") || "")) {
+    var bar = document.createElement("div");
+    bar.className = "read-progress"; bar.setAttribute("aria-hidden", "true");
+    body.appendChild(bar);
+    var ticking = false;
+    var paint = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+    };
+    var queue = function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    paint();
   }
 
   // Light, safe formatting for AI replies: text is escaped first, then **bold** becomes <b>.
