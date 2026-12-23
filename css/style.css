@@ -1363,7 +1363,7 @@ img.zoomable:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px
 .news-feature__media { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .news-video { margin: 0; position: sticky; top: 100px; }
 .news-video video { display: block; width: 100%; height: auto; aspect-ratio: 478 / 850; max-height: 78vh; background: #000; border-radius: var(--radius); box-shadow: var(--shadow); }
-.news-video figcaption { font-size: .9rem; margin-top: .55rem; color: var(--ink); }
+.news-video figcaption { font-size: .9rem; margin-top: .55rem; padding: 0; background: none; color: var(--ink); }
 .news-gallery { columns: 2 220px; }
 .news-related { display: grid; grid-template-columns: 140px 1fr; gap: 1.25rem; align-items: center; margin-top: 1.5rem; padding: 1rem; background: var(--black); color: #F5EBD3; border-radius: var(--radius); }
 .news-related img { width: 140px; height: auto; border-radius: var(--radius-sm); }
@@ -1402,3 +1402,12 @@ img.zoomable:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px
 
 /* UX refinements, round 4 */
 .topbar a { display: inline-flex; align-items: center; min-height: 32px; }
+
+/* Projects: agriculture field update */
+.agri { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.agri__video { position: static; }
+.agri__video video { aspect-ratio: 360 / 640; }
+@media (max-width: 760px) {
+  .agri { grid-template-columns: 1fr; }
+  .agri__video { max-width: 320px; margin-inline: auto; }
+}
