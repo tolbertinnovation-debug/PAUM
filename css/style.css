@@ -62,7 +62,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; } /* the hidden attribute always wins over component display rules */
 a { color: var(--red-deep); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color .15s ease; }
 a:hover { color: var(--green-deep); }
@@ -1536,3 +1536,9 @@ html.menu-open body { overflow: visible; }
   .main-nav .nav-soon { background: transparent; box-shadow: inset 0 0 0 1px rgba(233, 196, 104, .6); color: var(--gold); }
   .main-nav .nav-soon--open { background: var(--green); box-shadow: none; color: #fff; }
 }
+
+/* Fixes, round 8 */
+/* Centred shortcut rows must still start at the left when they overflow and scroll */
+.ancestral-hero__panel .on-page { justify-content: safe center; }
+@media (max-width: 760px) { .ancestral-hero__panel .on-page { justify-content: flex-start; } }
+.ancestral-hero__panel .on-page__label { color: var(--green-ink); }
